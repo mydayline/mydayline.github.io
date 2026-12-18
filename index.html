@@ -1,365 +1,368 @@
-﻿<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>DAYLINE — Make Your Day Visible</title>
 <meta name="description" content="DAYLINE is an offline-first Android day planner built around a continuous 24-hour timeline. 5 screens, 10 categories, Pomodoro focus timer, habit streaks. No account, no network.">
+<meta name="theme-color" content="#0f1b2d">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='32' fill='%230f1b2d'/%3E%3Cg stroke='%23e8ecf1' stroke-width='2.6' stroke-linecap='round'%3E%3Cpath d='M25 15.5v-4.2M18.2 18.2l-3-3M34.5 18.6l2.6-3.2M14.5 25.5h-4.2M36.5 25.8h3.8'/%3E%3C/g%3E%3Ccircle cx='24.5' cy='26' r='10.2' fill='%23e8ecf1'/%3E%3Cg fill='%23fff'%3E%3Ccircle cx='43.5' cy='28' r='6.8'/%3E%3Ccircle cx='49' cy='31' r='5.2'/%3E%3Ccircle cx='33' cy='40.5' r='10.8'/%3E%3Ccircle cx='23.5' cy='46' r='7.2'/%3E%3Crect x='14.5' y='43.2' width='27' height='10.2' rx='5.1'/%3E%3Ccircle cx='51' cy='53.2' r='8'/%3E%3C/g%3E%3Ccircle cx='55' cy='50' r='6.8' fill='%230f1b2d'/%3E%3Cpath d='M49.5 20.5l1.4 3.9 3.9 1.4-3.9 1.4-1.4 3.9-1.4-3.9-3.9-1.4 3.9-1.4z' fill='%23fff'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800&family=DM+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<script>document.documentElement.classList.add('js');</script>
 <style>
 :root{
-  --bg:#f2ede4;
-  --bg2:#ede8df;
-  --ink:#1a1810;
-  --mute:#6a6258;
-  --faint:#9a9088;
-  --card:rgba(255,255,255,.82);
-  --card-b:rgba(26,24,16,.09);
-  --solid:#fff;
+  --paper:#f6f3ec;
+  --white:#fffdf9;
+  --ink:#0f1b2d;
+  --ink-2:#1c2b40;
+  --mute:#5d6876;
+  --faint:#8a94a0;
+  --line:rgba(15,27,45,.1);
   --amber:#c88040;
-  --amber2:#b87030;
-  --galaxy-blue:#8ba8b8;
-  --galaxy-brown:#c88855;
-  --cloud:#d4b870;
-  --star:#e8903a;
-  --planet-blue:#7a9aaa;
-  --planet-brown:#c87840;
-  --mint:#38a56f;
-  --coral:#d85040;
-  --blue:#4a7aaa;
-  --lav:#7a69a8;
-  --r:18px; --r-lg:26px; --r-xl:38px;
-  --shadow:0 2px 18px rgba(26,24,16,.08);
-  --shadow-lg:0 8px 40px rgba(26,24,16,.12);
+  --amber-d:#ad6a30;
+  --amber-l:#f0d6b8;
+  --sky:#dfeaf0;
+  --blue:#6f95ad;
+  --green:#3f8f6b;
+  --green-d:#2e6a50;
+  --lav:#7f6fb3;
+  --coral:#d9775f;
+  --r:18px;
+  --r-lg:26px;
+  --r-xl:34px;
+  --shadow:0 2px 16px rgba(15,27,45,.07);
+  --shadow-lg:0 18px 50px rgba(15,27,45,.12);
   --display:'Outfit',system-ui,sans-serif;
   --body:'DM Sans',system-ui,sans-serif;
 }
-*{box-sizing:border-box} html{scroll-behavior:smooth}
-body{margin:0;color:var(--ink);font:400 1rem/1.65 var(--body);background:var(--bg);overflow-x:hidden}
-h1,h2,h3,h4{font-family:var(--display);margin:0;line-height:1.1;letter-spacing:-.022em;text-wrap:balance}
-a{color:inherit} :focus-visible{outline:3px solid var(--amber);outline-offset:3px}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;color:var(--ink);font:400 1rem/1.65 var(--body);background:var(--paper);overflow-x:hidden;-webkit-font-smoothing:antialiased}
+h1,h2,h3,h4{font-family:var(--display);margin:0;line-height:1.08;letter-spacing:-.025em;text-wrap:balance}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--amber);outline-offset:3px}
+::selection{background:var(--amber-l)}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
 
-/* COSMIC BACKGROUND — fixed decorative layer */
-.cosmos{position:fixed;inset:0;z-index:0;pointer-events:none;overflow:hidden;background:var(--bg)}
-.cosmos svg{position:absolute;top:0;left:0;width:100%;height:100%;opacity:.35}
-
 /* NAV */
-nav.top{position:sticky;top:0;z-index:10;background:rgba(242,237,228,.88);backdrop-filter:blur(16px);border-bottom:1px solid rgba(26,24,16,.07)}
-.nav-inner{max-width:1120px;margin:0 auto;padding:0 24px;display:flex;align-items:center;gap:14px;height:60px;position:relative;z-index:1}
-.logo{display:flex;align-items:center;gap:10px;text-decoration:none;font:700 1.08rem var(--display);letter-spacing:.01em;color:var(--ink)}
-.logo-mark{border-radius:11px;box-shadow:0 2px 10px rgba(26,24,16,.18)}
-.nav-links{display:flex;gap:2px;margin-left:auto}
-.nav-links a{text-decoration:none;color:var(--mute);font-size:.88rem;font-weight:500;padding:7px 13px;border-radius:999px;transition:background .12s,color .12s}
-.nav-links a:hover{background:rgba(26,24,16,.06);color:var(--ink)}
-.nav-links .gh-link{display:flex;align-items:center;gap:5px}
-.btn-nav{display:inline-flex;align-items:center;gap:7px;padding:9px 20px;border-radius:999px;border:0;background:var(--amber);color:#fff;font:600 .88rem var(--body);text-decoration:none;cursor:pointer;box-shadow:0 4px 16px rgba(200,128,64,.4);transition:background .15s,transform .12s}
-.btn-nav:hover{background:var(--amber2);transform:translateY(-1px)}
-@media(max-width:680px){.nav-links a:not(.gh-link){display:none}}
-
-/* WRAP */
-.wrap{max-width:1120px;margin:0 auto;padding:0 24px;position:relative;z-index:1}
+nav.top{position:sticky;top:0;z-index:50;background:rgba(246,243,236,.9);backdrop-filter:blur(16px);border-bottom:1px solid var(--line)}
+.nav-inner{max-width:1180px;margin:0 auto;padding:0 28px;height:68px;display:flex;align-items:center;gap:18px}
+.logo{display:flex;align-items:center;gap:11px;text-decoration:none;font:700 1rem var(--display);letter-spacing:.18em;text-transform:uppercase;color:var(--ink)}
+.logo-mark{width:38px;height:38px;border-radius:50%;display:block;box-shadow:0 4px 14px rgba(15,27,45,.22);flex:none}
+.nav-links{display:flex;gap:4px;margin-left:auto}
+.nav-links a{font:600 .72rem var(--body);letter-spacing:.14em;text-transform:uppercase;color:var(--mute);text-decoration:none;padding:8px 12px;border-radius:999px;transition:background .14s,color .14s}
+.nav-links a:hover{background:rgba(15,27,45,.06);color:var(--ink)}
+.nav-links .gh-link{display:inline-flex;align-items:center;gap:6px}
+.btn-nav{display:inline-flex;align-items:center;justify-content:center;padding:11px 20px;border-radius:999px;background:var(--ink);color:#fff;font:600 .72rem var(--body);letter-spacing:.12em;text-transform:uppercase;text-decoration:none;white-space:nowrap;transition:background .15s,transform .12s}
+.btn-nav:hover{background:var(--ink-2);transform:translateY(-1px)}
+@media(max-width:760px){.nav-links a:not(.gh-link){display:none}}
+@media(max-width:520px){.nav-links{display:none}.nav-inner{padding:0 20px}.logo{font-size:.92rem;letter-spacing:.14em}.logo-mark{width:34px;height:34px}}
 
 /* HERO */
-.hero-section{position:relative;overflow:hidden;padding:70px 0 0;background:transparent}
-.hero-bg{position:absolute;inset:0;z-index:0;pointer-events:none}
-.hero-inner{max-width:1120px;margin:0 auto;padding:0 24px;display:grid;grid-template-columns:1fr 370px;gap:52px;align-items:center;position:relative;z-index:1}
-
-.hero-badge{display:inline-flex;align-items:center;gap:8px;background:rgba(255,255,255,.75);border:1px solid rgba(200,136,85,.3);border-radius:999px;padding:7px 15px;font-size:.82rem;font-weight:600;color:var(--mute);margin-bottom:20px;backdrop-filter:blur(8px)}
-.pulse{width:7px;height:7px;border-radius:50%;background:var(--mint);animation:pulse 2.2s ease-in-out infinite}
-@keyframes pulse{0%,100%{box-shadow:0 0 0 0 rgba(56,165,111,.5)}60%{box-shadow:0 0 0 7px rgba(56,165,111,0)}}
-h1.hero-h{font-size:clamp(2.8rem,6vw,4.8rem);font-weight:800;color:var(--ink);margin-bottom:18px;line-height:1.05}
+.hero{position:relative;overflow:hidden;min-height:720px;padding:76px 24px 0;text-align:center;isolation:isolate;display:flex;flex-direction:column;align-items:center}
+.hero-art{position:absolute;inset:0;z-index:-1;pointer-events:none}
+.hero-art svg{display:block;width:100%;height:100%}
+.hero-content{position:relative;z-index:1;max-width:840px;margin:0 auto}
+.hero-pill{display:inline-flex;align-items:center;gap:9px;background:rgba(255,255,255,.74);border:1px solid rgba(15,27,45,.12);border-radius:999px;padding:6px 14px 6px 7px;font:600 .68rem var(--body);letter-spacing:.12em;text-transform:uppercase;color:var(--mute);backdrop-filter:blur(8px)}
+.hero-pill .logo-mark{width:22px;height:22px;box-shadow:none}
+h1.hero-h{font-size:clamp(2.9rem,6.6vw,5rem);font-weight:800;letter-spacing:-.04em;line-height:.98;margin:16px 0 14px;color:var(--ink)}
 h1.hero-h em{font-style:normal;color:var(--amber)}
-.hero-sub{color:var(--mute);font-size:1.07rem;max-width:36em;line-height:1.65;margin-bottom:28px}
-.hero-cta{display:flex;flex-wrap:wrap;gap:12px;margin-bottom:28px}
-.btn-primary{display:inline-flex;align-items:center;gap:8px;padding:14px 28px;border-radius:999px;border:0;background:var(--amber);color:#fff;font:600 1rem var(--body);text-decoration:none;cursor:pointer;box-shadow:0 6px 24px rgba(200,128,64,.45);transition:background .15s,transform .12s}
-.btn-primary:hover{background:var(--amber2);transform:translateY(-2px)}
-.btn-outline{display:inline-flex;align-items:center;gap:8px;padding:14px 24px;border-radius:999px;border:2px solid rgba(26,24,16,.18);background:rgba(255,255,255,.65);color:var(--ink);font:600 .97rem var(--body);text-decoration:none;cursor:pointer;backdrop-filter:blur(6px);transition:border-color .15s,background .15s}
+.hero-kicker{font:700 .74rem var(--body);letter-spacing:.22em;text-transform:uppercase;color:var(--ink-2);opacity:.72;margin:0 0 14px}
+.hero-sub{max-width:37em;margin:0 auto 24px;color:var(--mute);font-size:1.02rem;line-height:1.65}
+.hero-cta{display:flex;justify-content:center;flex-wrap:wrap;gap:12px}
+.btn-primary,.btn-outline,.btn-gh{display:inline-flex;align-items:center;justify-content:center;gap:9px;border-radius:999px;text-decoration:none;cursor:pointer;font-family:var(--body);font-weight:600;transition:background .15s,transform .12s,border-color .15s,box-shadow .15s}
+.btn-primary{padding:14px 28px;border:0;background:var(--amber);color:#fff;font-size:.95rem;box-shadow:0 8px 24px rgba(200,128,64,.32)}
+.btn-primary:hover{background:var(--amber-d);transform:translateY(-2px)}
+.btn-outline{padding:13px 24px;border:1.5px solid rgba(15,27,45,.22);background:rgba(255,255,255,.58);color:var(--ink);font-size:.92rem;backdrop-filter:blur(8px)}
 .btn-outline:hover{border-color:var(--amber);background:rgba(255,255,255,.9)}
-.hero-stats{display:flex;flex-wrap:wrap;gap:10px}
-.stat-chip{background:rgba(255,255,255,.75);border:1px solid rgba(200,136,85,.2);border-radius:14px;padding:9px 15px;backdrop-filter:blur(6px)}
-.stat-chip small{display:block;font-size:.7rem;color:var(--mute);text-transform:uppercase;letter-spacing:.07em;margin-bottom:1px}
-.stat-chip b{font:700 .92rem var(--display)}
-
-/* phone mockup */
-.hero-phone{background:rgba(255,255,255,.88);border-radius:34px;padding:16px 14px 12px;box-shadow:var(--shadow-lg),0 0 0 1px rgba(26,24,16,.06);overflow:hidden;backdrop-filter:blur(10px);animation:floatPhone 6s ease-in-out infinite}
-@keyframes floatPhone{0%,100%{transform:translateY(0) rotate(.3deg)}50%{transform:translateY(-10px) rotate(-.3deg)}}
-.ph-head{display:flex;justify-content:space-between;align-items:flex-start;padding:4px 6px 10px}
-.ph-head h3{font-size:1.5rem;font-weight:700;margin:0}
-.ph-head p{margin:1px 0 0;color:var(--mute);font-size:.84rem}
-.datepill{font-size:.74rem;padding:6px 12px;border-radius:10px;background:var(--bg);border:1px solid var(--card-b);color:var(--mute);white-space:nowrap}
-.scene{height:130px;border-radius:20px;overflow:hidden}
-.scene svg{display:block;width:100%;height:100%}
-.sbar{margin:-28px 8px 0;position:relative;display:flex;gap:12px;align-items:center;padding:12px 14px;border-radius:17px;background:white;box-shadow:var(--shadow)}
-.sbar h4{font-size:.93rem;font-weight:600;margin:0}
-.sbar p{margin:1px 0 0;font-size:.78rem;color:var(--mute);line-height:1.3}
-.ico{width:36px;height:36px;border-radius:50%;display:grid;place-items:center;flex:none;color:#fff}
-.ico svg{width:18px;height:18px}
-.ico.g{background:var(--mint)}.ico.r{background:var(--coral)}.ico.b{background:var(--blue)}.ico.o{background:#e08030}.ico.l{background:var(--lav)}.ico.y{background:var(--amber);color:#3b2a00}
-.sec-label{font:600 .86rem var(--display);margin:12px 6px 6px;color:var(--ink)}
-.rows{display:grid;gap:5px}
-.row{display:flex;align-items:center;gap:10px;padding:7px 10px;border-radius:12px;background:var(--bg);border:1px solid var(--card-b)}
-.row .ico{width:28px;height:28px}.row .ico svg{width:14px;height:14px}
-.row span:not(.ico){flex:1;font-size:.82rem}.row b{font:600 .86rem var(--display);font-variant-numeric:tabular-nums}
-.seg{display:flex;gap:4px;margin:10px 6px 6px}
-.seg button{font:500 .72rem var(--body);padding:5px 10px;border-radius:999px;border:1px solid var(--card-b);background:white;color:var(--ink);cursor:pointer;transition:background .1s}
-.seg button[aria-pressed="true"]{background:var(--lav);border-color:var(--lav);color:#fff}
-.scroller{height:230px;overflow:auto;border-radius:14px;background:white;margin:0 2px;border:1px solid var(--card-b)}
-.day{position:relative;margin-left:48px;margin-right:6px}
-.hr{position:absolute;left:-48px;right:0;border-top:1px solid rgba(26,24,16,.07)}
-.hr span{position:absolute;left:5px;top:1px;font-size:.62rem;color:var(--faint);width:40px;font-variant-numeric:tabular-nums}
-.hr.half{border-top-style:dashed;opacity:.5}
-.sleepband{position:absolute;left:-48px;right:-6px;background:#ede8df;opacity:.7}
-.blk{position:absolute;border-radius:10px;padding:4px 7px;font:600 .71rem/1.2 var(--body);overflow:hidden;border:0;text-align:left;color:#1a1810;cursor:pointer;border-left:3px solid rgba(26,24,16,.22);transition:filter .1s}
-.blk:hover{filter:brightness(1.05)}
-.blk small{display:block;font:500 .62rem var(--body);opacity:.8;font-variant-numeric:tabular-nums}
-.blk[aria-pressed="true"]{outline:2px solid var(--amber)}
-.nowline{position:absolute;left:-48px;right:-6px;height:2px;background:var(--coral);z-index:3}
-.nowline span{position:absolute;left:4px;top:-9px;background:var(--coral);color:#fff;font:600 .62rem var(--body);padding:2px 7px;border-radius:99px}
-.detail{margin:6px 8px 0;font-size:.77rem;min-height:2em;color:var(--mute)}.detail b{color:var(--ink)}
-.tabbar{display:flex;justify-content:space-around;padding:9px 0 3px;margin-top:4px;color:var(--faint)}
-.tabbar span{display:grid;place-items:center;width:38px;height:30px}
-.tabbar svg{width:21px;height:21px}
-.tabbar .on{color:var(--amber)}
-.cap{font-size:.67rem;color:var(--faint);text-align:center;margin:3px 0 0}
-
-/* hero ground strip */
-.hero-ground{display:block;width:100%;margin-top:40px}
-
-@media(max-width:900px){
-  .hero-inner{grid-template-columns:1fr;padding-top:0}
-  .hero-phone{max-width:360px;margin:0 auto}
+@media(max-width:760px){
+  .hero{min-height:640px;padding:56px 20px 0}
+  h1.hero-h{font-size:clamp(2.6rem,10.5vw,3.6rem)}
+  .hero-sub{font-size:.95rem}
+  .hero-kicker{font-size:.66rem;letter-spacing:.16em}
 }
 
-/* SECTIONS */
-section{padding:80px 0;scroll-margin-top:72px;position:relative;z-index:1}
-section.alt{background:rgba(237,232,223,.6)}
-.section-label{font:700 .78rem var(--display);letter-spacing:.1em;text-transform:uppercase;color:var(--amber);margin-bottom:12px;display:block}
-h2.section-h{font-size:clamp(1.9rem,3.8vw,2.9rem);font-weight:700;margin-bottom:22px}
-.section-sub{color:var(--mute);max-width:44em;font-size:1.03rem;line-height:1.65;margin-bottom:38px}
+/* STATS */
+.stats-wrap{position:relative;z-index:5;margin-top:-46px}
+.stats-strip{max-width:1060px;margin:0 auto;background:var(--white);border:1px solid var(--line);border-radius:20px;box-shadow:var(--shadow-lg);display:grid;grid-template-columns:repeat(4,1fr);padding:10px 8px}
+.stat{padding:12px 20px;text-align:center;border-right:1px solid var(--line)}
+.stat:last-child{border-right:0}
+.stat small{display:block;font:700 .62rem var(--body);letter-spacing:.14em;text-transform:uppercase;color:var(--faint);margin-bottom:3px}
+.stat b{font:700 1rem var(--display);color:var(--ink)}
+@media(max-width:720px){
+  .stats-wrap{margin-top:-30px}
+  .stats-strip{grid-template-columns:1fr 1fr;padding:8px}
+  .stat{padding:12px 8px;border-right:0;border-bottom:1px solid var(--line)}
+  .stat:nth-child(3),.stat:nth-child(4){border-bottom:0}
+}
 
-/* CARDS */
-.card{background:var(--card);border:1px solid var(--card-b);border-radius:var(--r-lg);padding:26px;box-shadow:var(--shadow);backdrop-filter:blur(8px)}
-.card-grid{display:grid;gap:14px}
-.card-grid.cols2{grid-template-columns:1fr 1fr}
-.card-grid.cols3{grid-template-columns:1fr 1fr 1fr}
-.card-grid.cols5{grid-template-columns:repeat(5,1fr)}
-@media(max-width:900px){.card-grid.cols3{grid-template-columns:1fr 1fr}.card-grid.cols5{grid-template-columns:1fr 1fr}}
-@media(max-width:560px){.card-grid.cols2,.card-grid.cols3,.card-grid.cols5{grid-template-columns:1fr}}
-.card .card-icon{width:42px;height:42px;border-radius:13px;display:grid;place-items:center;margin-bottom:12px;color:#fff}
-.card .card-icon svg{width:21px;height:21px}
-.card h3{font-size:1.1rem;margin-bottom:7px}
-.card p{margin:0;color:var(--mute);font-size:.91rem;line-height:1.6}
-.card ul{margin:7px 0 0;padding-left:1.1em;color:var(--mute);font-size:.89rem}
-.card li{margin:5px 0}
+/* WRAP / SECTIONS */
+.wrap{max-width:1120px;margin:0 auto;padding:0 28px}
+.section{padding:92px 0;position:relative;scroll-margin-top:76px}
+.section.alt{background:var(--white);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.eyebrow{display:inline-block;font:700 .72rem var(--body);letter-spacing:.18em;text-transform:uppercase;color:var(--amber);margin-bottom:14px}
+.section-head{max-width:720px;margin-bottom:44px}
+.section-head.center{margin-left:auto;margin-right:80px;text-align:center}
+h2.section-h{font-size:clamp(2rem,4vw,3.1rem);font-weight:700;letter-spacing:-.035em;line-height:1.04;margin-bottom:14px}
+.section-sub{color:var(--mute);font-size:1.02rem;line-height:1.7;margin:0}
+.fine{font-size:.78rem;color:var(--faint);text-align:center;margin:16px 0 0}
 
-/* CATEGORIES */
-.cat-wrap{display:flex;flex-wrap:wrap;gap:9px}
-.cat{display:inline-flex;align-items:center;gap:8px;padding:8px 15px;border-radius:999px;background:var(--card);border:1px solid var(--card-b);font-size:.84rem;font-weight:500;box-shadow:0 1px 4px rgba(26,24,16,.06);backdrop-filter:blur(6px)}
-.cat-dot{width:10px;height:10px;border-radius:50%;flex:none}
+/* THREE ILLUSTRATED FEATURES */
+.feature-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:30px}
+.feature{display:flex;flex-direction:column;--dot:var(--amber)}
+.feature:nth-child(2){--dot:var(--lav)}
+.feature:nth-child(3){--dot:var(--green)}
+.feature .thumb{aspect-ratio:4/4.7;border-radius:20px;overflow:hidden;background:var(--sky);border:1px solid rgba(15,27,45,.06);box-shadow:0 12px 32px rgba(15,27,45,.09);margin-bottom:20px}
+.feature .thumb svg{display:block;width:100%;height:100%}
+.feature h3{font-size:1.22rem;margin-bottom:7px}
+.feature p{color:var(--mute);font-size:.93rem;line-height:1.6;margin:0 0 13px}
+.feature ul{list-style:none;margin:0;padding:0;display:grid;gap:7px}
+.feature li{position:relative;padding-left:21px;color:var(--mute);font-size:.87rem;line-height:1.45}
+.feature li::before{content:"";position:absolute;left:0;top:.46em;width:8px;height:8px;border-radius:50%;background:var(--dot);opacity:.9}
+@media(max-width:900px){.feature-grid{grid-template-columns:1fr;gap:42px}.feature{max-width:460px;width:100%;margin:0 auto}.feature .thumb{aspect-ratio:4/4.2}}
 
-/* COMPARE */
-.compare{display:grid;grid-template-columns:1fr 1fr;gap:22px}
-@media(max-width:720px){.compare{grid-template-columns:1fr}}
-.ph2{background:var(--card);border:1px solid var(--card-b);border-radius:var(--r-xl);padding:22px 18px 18px;box-shadow:var(--shadow-lg);backdrop-filter:blur(10px)}
-.ph2.before{background:rgba(255,232,224,.75)}
-.ph2.after{background:rgba(224,244,232,.75)}
-.ph2-head{display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:12px}
-.ph2-head h3{font-size:1.6rem;font-weight:700}
-.ph2-head p{margin:2px 0 0;color:var(--mute);font-size:.85rem}
-.scene2{height:150px;border-radius:17px;overflow:hidden}
-.scene2 svg{display:block;width:100%;height:100%}
-.sbar2{margin:-26px 10px 0;position:relative;padding:11px 13px;border-radius:15px;background:white;box-shadow:var(--shadow);display:flex;gap:12px;align-items:center}
+/* PRODUCT PREVIEW */
+.preview-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:64px;align-items:center}
+.preview-copy .section-head{margin-bottom:0}
+.preview-copy h2{max-width:12em}
+.preview-copy p{color:var(--mute);font-size:1rem;line-height:1.7;margin:0 0 14px}
+.cat-title{font:700 .68rem var(--body);letter-spacing:.16em;text-transform:uppercase;color:var(--faint);margin:28px 0 12px}
+.cat-wrap{display:flex;flex-wrap:wrap;gap:8px}
+.cat{display:inline-flex;align-items:center;gap:7px;padding:7px 12px;border-radius:999px;background:var(--white);border:1px solid var(--line);font-size:.77rem;font-weight:500;color:var(--ink-2);box-shadow:0 1px 3px rgba(15,27,45,.04)}
+.cat-dot{width:8px;height:8px;border-radius:50%;flex:none}
+@media(max-width:960px){.preview-grid{grid-template-columns:1fr;gap:46px}.preview-copy{max-width:640px}}
+
+/* PHONE */
+.phone-shell{width:100%;max-width:382px;margin:0 auto;background:var(--ink);border-radius:46px;padding:10px;box-shadow:0 30px 80px rgba(15,27,45,.22),0 0 0 1px rgba(255,255,255,.06) inset;position:relative}
+.phone{background:#fff;border-radius:37px;padding:14px 13px 11px;overflow:hidden}
+.phone-notch{width:76px;height:5px;border-radius:99px;background:rgba(15,27,45,.16);margin:0 auto 9px}
+.ph-head{display:flex;justify-content:space-between;align-items:flex-start;padding:2px 6px 10px;gap:10px}
+.ph-head h3{font-size:1.42rem;font-weight:700;line-height:1.05}
+.ph-head p{margin:2px 0 0;color:var(--mute);font-size:.77rem}
+.datepill{font-size:.68rem;padding:5px 9px;border-radius:8px;background:var(--paper);border:1px solid var(--line);color:var(--mute);white-space:nowrap}
+.scene{height:116px;border-radius:18px;overflow:hidden}
+.scene svg{display:block;width:100%;height:100%}
+.sbar{margin:-26px 8px 0;position:relative;display:flex;gap:11px;align-items:center;padding:11px 13px;border-radius:15px;background:#fff;box-shadow:0 6px 20px rgba(15,27,45,.12);border:1px solid rgba(15,27,45,.05)}
+.sbar h4{font-size:.87rem;font-weight:600;margin:0}
+.sbar p{margin:1px 0 0;font-size:.72rem;color:var(--mute);line-height:1.3}
+.ico{width:34px;height:34px;border-radius:50%;display:grid;place-items:center;flex:none;color:#fff}
+.ico svg{width:17px;height:17px}
+.ico.g{background:var(--green)}
+.ico.r{background:var(--coral)}
+.ico.b{background:var(--blue)}
+.ico.o{background:var(--amber)}
+.ico.l{background:var(--lav)}
+.ico.y{background:var(--amber)}
+.sec-label{font:600 .78rem var(--display);margin:12px 6px 7px;color:var(--ink)}
+.rows{display:grid;gap:5px}
+.row{display:flex;align-items:center;gap:9px;padding:6px 9px;border-radius:10px;background:var(--paper);border:1px solid var(--line)}
+.row .ico{width:26px;height:26px}
+.row .ico svg{width:13px;height:13px}
+.row span:not(.ico){flex:1;font-size:.76rem;color:var(--mute)}
+.row b{font:600 .8rem var(--display);font-variant-numeric:tabular-nums;color:var(--ink)}
+.seg{display:flex;gap:4px;margin:10px 4px 6px}
+.seg button{font:500 .67rem var(--body);padding:5px 9px;border-radius:999px;border:1px solid var(--line);background:#fff;color:var(--mute);cursor:pointer;transition:background .12s,color .12s,border-color .12s}
+.seg button[aria-pressed="true"]{background:var(--ink);border-color:var(--ink);color:#fff}
+.scroller{height:222px;overflow:auto;border-radius:12px;background:var(--paper);margin:0 2px;border:1px solid var(--line);overscroll-behavior:contain}
+.day{position:relative;margin-left:45px;margin-right:4px}
+.hr{position:absolute;left:-45px;right:0;border-top:1px solid rgba(15,27,45,.08)}
+.hr span{position:absolute;left:4px;top:2px;font-size:.57rem;color:var(--faint);width:37px;font-variant-numeric:tabular-nums}
+.hr.half{border-top-style:dashed;opacity:.55}
+.sleepband{position:absolute;left:-45px;right:-4px;background:#e9edf2;opacity:.65}
+.blk{position:absolute;border-radius:8px;padding:4px 6px;font:600 .66rem/1.2 var(--body);overflow:hidden;border:0;text-align:left;color:#1a1810;cursor:pointer;border-left:3px solid rgba(15,27,45,.2);transition:filter .12s,outline-color .12s}
+.blk:hover{filter:brightness(1.04)}
+.blk small{display:block;font:500 .57rem var(--body);opacity:.75;font-variant-numeric:tabular-nums}
+.blk[aria-pressed="true"]{outline:2px solid var(--ink);outline-offset:-2px}
+.nowline{position:absolute;left:-45px;right:-4px;height:2px;background:var(--coral);z-index:3;pointer-events:none}
+.nowline span{position:absolute;left:3px;top:-9px;background:var(--coral);color:#fff;font:600 .57rem var(--body);padding:2px 6px;border-radius:99px;white-space:nowrap}
+.detail{margin:6px 6px 0;font-size:.71rem;min-height:2.2em;color:var(--mute);line-height:1.35}
+.detail b{color:var(--ink)}
+.tabbar{display:flex;justify-content:space-around;padding:8px 0 2px;margin-top:4px;color:var(--faint)}
+.tabbar span{display:grid;place-items:center;width:36px;height:28px}
+.tabbar svg{width:20px;height:20px}
+.tabbar .on{color:var(--amber)}
+.cap{font-size:.61rem;color:var(--faint);text-align:center;margin:3px 0 0}
+
+/* BEFORE / AFTER */
+.compare{display:grid;grid-template-columns:1fr 1fr;gap:26px}
+.ba-card{background:var(--white);border:1px solid var(--line);border-radius:24px;overflow:hidden;box-shadow:var(--shadow);display:flex;flex-direction:column}
+.ba-art{aspect-ratio:640/300;position:relative;overflow:hidden}
+.ba-art svg{display:block;width:100%;height:100%}
+.ba-body{padding:22px 24px 24px}
+.ba-top{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:16px}
+.ba-top h3{font-size:1.35rem}
+.tag{font:700 .62rem var(--body);letter-spacing:.12em;text-transform:uppercase;padding:5px 10px;border-radius:999px;white-space:nowrap}
+.tag.before{background:#f6e4da;color:#9a5233}
+.tag.after{background:#dff0e6;color:var(--green-d)}
+.ba-rows{display:grid;gap:8px}
+.ba-row{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:10px 13px;border-radius:11px;background:var(--paper);font-size:.84rem;color:var(--mute)}
+.ba-row b{color:var(--ink);font:600 .9rem var(--display)}
+@media(max-width:760px){.compare{grid-template-columns:1fr}}
 
 /* QUICK ADD */
-.qa-grid{display:grid;gap:7px}
-.qa-row{display:grid;grid-template-columns:1fr 28px 1fr;gap:12px;align-items:center;background:var(--card);border:1px solid var(--card-b);border-radius:var(--r);padding:13px 17px;box-shadow:var(--shadow);backdrop-filter:blur(6px)}
-.qa-row code{font:500 .87rem ui-monospace,Menlo,monospace;color:var(--ink)}
+.quick-grid{display:grid;grid-template-columns:.85fr 1.15fr;gap:56px;align-items:start}
+.quick-grid .section-head{margin-bottom:0}
+.qa-list{display:grid;gap:9px}
+.qa-row{display:grid;grid-template-columns:1fr 30px 1fr;gap:12px;align-items:center;background:var(--white);border:1px solid var(--line);border-radius:14px;padding:13px 16px;box-shadow:var(--shadow);font-size:.86rem}
+.qa-row code{font:500 .82rem ui-monospace,Menlo,monospace;color:var(--ink);word-break:break-word}
 .qa-row .arrow{color:var(--amber);text-align:center;font-size:1.1rem;font-weight:700}
-.qa-row .res{color:var(--mute);font-size:.9rem}
-@media(max-width:680px){.qa-row{grid-template-columns:1fr}.qa-row .arrow{display:none}}
+.qa-row .res{color:var(--mute)}
+@media(max-width:900px){.quick-grid{grid-template-columns:1fr;gap:36px}}
+@media(max-width:640px){
+  .qa-row{grid-template-columns:1fr;gap:4px}
+  .qa-row .arrow{display:none}
+  .qa-row .res{font-size:.83rem}
+}
 
 /* FACTS */
-.facts-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:13px}
-@media(max-width:720px){.facts-grid{grid-template-columns:1fr 1fr}}
-@media(max-width:420px){.facts-grid{grid-template-columns:1fr}}
-.fact{background:var(--card);border:1px solid var(--card-b);border-radius:var(--r);padding:22px;box-shadow:var(--shadow);backdrop-filter:blur(6px)}
-.fact .v{font:800 2.6rem/1 var(--display);color:var(--amber);margin-bottom:7px}
-.fact .l{font-weight:600;font-size:.93rem}
-.fact .d{color:var(--mute);font-size:.83rem;margin-top:4px}
-
-/* GITHUB BANNER */
-.gh-banner{background:linear-gradient(135deg,#1a1810 0%,#2a2418 100%);border-radius:var(--r-xl);padding:52px 44px;text-align:center;color:#fff;position:relative;overflow:hidden}
-.gh-banner::before{content:"";position:absolute;width:280px;height:280px;border-radius:50%;border:2px solid rgba(200,136,85,.2);top:-80px;right:-60px}
-.gh-banner::after{content:"";position:absolute;width:180px;height:180px;border-radius:50%;border:2px solid rgba(139,168,184,.15);bottom:-50px;left:-30px}
-.gh-banner .star4{position:absolute;color:var(--star);font-size:1.4rem}
-.gh-banner h2{font-size:clamp(1.8rem,3.5vw,2.6rem);color:#fff;margin-bottom:14px}
-.gh-banner p{color:rgba(255,255,255,.65);max-width:36em;margin:0 auto 28px;font-size:1.03rem;line-height:1.65}
-.btn-gh{display:inline-flex;align-items:center;gap:10px;padding:15px 30px;border-radius:999px;border:0;background:var(--amber);color:#fff;font:600 1.02rem var(--body);text-decoration:none;cursor:pointer;box-shadow:0 6px 24px rgba(200,128,64,.5);transition:background .15s,transform .12s}
-.btn-gh:hover{background:var(--amber2);transform:translateY(-2px)}
-.gh-meta{display:flex;justify-content:center;flex-wrap:wrap;gap:10px;margin-top:20px}
-.gh-pill{display:flex;align-items:center;gap:7px;font-size:.81rem;color:rgba(255,255,255,.55);background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.1);border-radius:999px;padding:7px 13px}
+.facts-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.fact{background:var(--white);border:1px solid var(--line);border-radius:18px;padding:24px;box-shadow:var(--shadow)}
+.fact .v{font:800 2.5rem/1 var(--display);color:var(--amber);letter-spacing:-.04em;margin-bottom:8px}
+.fact .l{font-weight:600;font-size:.94rem;color:var(--ink)}
+.fact .d{color:var(--mute);font-size:.83rem;margin-top:4px;line-height:1.55}
+@media(max-width:840px){.facts-grid{grid-template-columns:1fr 1fr}}
+@media(max-width:520px){.facts-grid{grid-template-columns:1fr}}
 
 /* STATUS */
-.status-list{list-style:none;margin:0;padding:0;display:grid;gap:11px;max-width:820px}
-.sl-item{display:flex;gap:16px;align-items:flex-start;background:var(--card);border:1px solid var(--card-b);border-radius:var(--r);padding:18px 20px;box-shadow:var(--shadow);backdrop-filter:blur(8px)}
-.sl-icon{width:36px;height:36px;border-radius:50%;display:grid;place-items:center;flex:none}
+.status-list{list-style:none;margin:0;padding:0;display:grid;gap:12px;max-width:900px}
+.sl-item{display:flex;gap:16px;align-items:flex-start;background:var(--white);border:1px solid var(--line);border-radius:18px;padding:20px 22px;box-shadow:var(--shadow)}
+.sl-icon{width:38px;height:38px;border-radius:50%;display:grid;place-items:center;flex:none}
 .sl-icon svg{width:18px;height:18px}
-.sl-done .sl-icon{background:var(--mint);color:#fff}
-.sl-todo .sl-icon{background:var(--bg);color:var(--mute);border:2px dashed rgba(106,98,88,.3)}
-.sl-body h3{font-size:1.03rem;margin:0 0 4px;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
-.sl-body p{margin:0;color:var(--mute);font-size:.9rem;line-height:1.55}
-.st-badge{font-size:.64rem;font-weight:700;letter-spacing:.06em;padding:3px 10px;border-radius:99px;text-transform:uppercase}
-.done-b{background:rgba(56,165,111,.15);color:var(--mint)}
-.todo-b{background:rgba(200,128,64,.2);color:var(--amber2)}
+.sl-done .sl-icon{background:var(--green);color:#fff}
+.sl-todo .sl-icon{background:#f3e7d8;color:var(--amber-d);border:1.5px dashed rgba(200,128,64,.45)}
+.sl-body h3{font-size:1.02rem;margin:0 0 5px;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.sl-body p{margin:0;color:var(--mute);font-size:.9rem;line-height:1.58}
+.st-badge{font-size:.62rem;font-weight:700;letter-spacing:.07em;padding:3px 10px;border-radius:99px;text-transform:uppercase}
+.done-b{background:rgba(56,165,111,.14);color:var(--green-d)}
+.todo-b{background:rgba(200,128,64,.16);color:var(--amber-d)}
 
 /* BUILD */
-.build-box{background:var(--card);border:1px solid var(--card-b);border-radius:var(--r-lg);padding:26px;box-shadow:var(--shadow);margin-bottom:14px;backdrop-filter:blur(8px)}
-.build-box h3{font-size:1.3rem;margin-bottom:9px}
-.build-box ol{margin:10px 0 0;padding-left:1.2em;color:var(--mute);font-size:.91rem}
-.build-box ol li{margin:6px 0}
-.cmd-wrap{display:flex;gap:7px;align-items:stretch;margin-top:7px}
-.cmd-wrap code{flex:1;font:500 .81rem ui-monospace,Menlo,monospace;background:var(--bg);border:1px solid var(--card-b);border-radius:11px;padding:9px 11px;overflow-x:auto;white-space:nowrap;color:var(--ink)}
-.cmd-wrap button{font:600 .77rem var(--body);border:1px solid var(--amber);background:transparent;color:var(--amber);border-radius:11px;padding:0 13px;cursor:pointer;transition:background .12s}
-.cmd-wrap button:hover{background:rgba(200,128,64,.1)}
-.limits{padding-left:1.1em;color:var(--mute);columns:2;column-gap:36px;font-size:.9rem;margin-top:4px}
-.limits li{margin:5px 0;break-inside:avoid}
-@media(max-width:600px){.limits{columns:1}}
+.build-steps{background:var(--white);border:1px solid var(--line);border-radius:24px;padding:28px 30px;box-shadow:var(--shadow);margin-bottom:20px}
+.build-steps h3{font-size:1.25rem;margin-bottom:8px}
+.build-steps p{color:var(--mute);font-size:.92rem;line-height:1.65;margin:0}
+.build-steps ol{margin:14px 0 0;padding-left:1.25em;color:var(--mute);font-size:.9rem}
+.build-steps li{margin:8px 0;line-height:1.6}
+.build-steps a{color:var(--amber);font-weight:600;text-decoration:none;border-bottom:1px solid rgba(200,128,64,.35)}
+.build-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.build-card{background:var(--white);border:1px solid var(--line);border-radius:18px;padding:24px;box-shadow:var(--shadow)}
+.build-card .card-icon{width:40px;height:40px;border-radius:12px;display:grid;place-items:center;margin-bottom:12px;color:#fff}
+.build-card .card-icon svg{width:20px;height:20px}
+.build-card h3{font-size:1.08rem;margin-bottom:7px}
+.build-card p{color:var(--mute);font-size:.88rem;line-height:1.6;margin:0}
+.cmd-wrap{display:flex;gap:7px;align-items:stretch;margin-top:8px}
+.cmd-wrap code{flex:1;font:500 .78rem ui-monospace,Menlo,monospace;background:var(--ink);border:1px solid rgba(255,255,255,.08);border-radius:11px;padding:10px 11px;overflow-x:auto;white-space:nowrap;color:#e9edf2}
+.cmd-wrap button{font:600 .72rem var(--body);border:1px solid rgba(200,128,64,.75);background:transparent;color:var(--amber);border-radius:11px;padding:0 12px;cursor:pointer;transition:background .12s}
+.cmd-wrap button:hover{background:rgba(200,128,64,.12)}
+.limits-wrap{margin-top:34px}
+.limits{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:1fr 1fr;gap:8px 30px;color:var(--mute);font-size:.88rem}
+.limits li{position:relative;padding-left:18px;line-height:1.55}
+.limits li::before{content:"—";position:absolute;left:0;color:var(--amber)}
+@media(max-width:900px){.build-grid{grid-template-columns:1fr}}
+@media(max-width:640px){
+  .build-steps{padding:24px 22px}
+  .limits{grid-template-columns:1fr}
+}
+
+/* GITHUB BANNER */
+.gh-section{padding-top:20px;padding-bottom:96px}
+.gh-banner{position:relative;overflow:hidden;background:var(--ink);color:#fff;border-radius:32px;padding:64px 40px;text-align:center;isolation:isolate;box-shadow:0 24px 60px rgba(15,27,45,.24)}
+.gh-banner::before{content:"";position:absolute;inset:0;background:radial-gradient(circle at 18% 15%,rgba(200,128,64,.24),transparent 42%),radial-gradient(circle at 86% 86%,rgba(111,149,173,.26),transparent 44%);z-index:-1}
+.gh-watermark{position:absolute;right:-50px;bottom:-50px;width:300px;height:300px;opacity:.08;z-index:-1;pointer-events:none}
+.gh-icon{width:66px;height:66px;border-radius:50%;display:block;margin:0 auto 16px;box-shadow:0 8px 24px rgba(0,0,0,.28)}
+.gh-banner h2{font-size:clamp(1.8rem,3.6vw,2.7rem);color:#fff;margin-bottom:14px}
+.gh-banner p{color:rgba(255,255,255,.68);max-width:38em;margin:0 auto 28px;font-size:1rem;line-height:1.65}
+.btn-gh{padding:15px 30px;border:0;background:var(--amber);color:#fff;font-size:.98rem;box-shadow:0 6px 24px rgba(200,128,64,.45)}
+.btn-gh:hover{background:var(--amber-d);transform:translateY(-2px)}
+.gh-meta{display:flex;justify-content:center;flex-wrap:wrap;gap:9px;margin-top:22px}
+.gh-pill{display:inline-flex;align-items:center;gap:7px;font-size:.76rem;color:rgba(255,255,255,.58);background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.1);border-radius:999px;padding:7px 13px}
+@media(max-width:640px){
+  .gh-section{padding-bottom:72px}
+  .gh-banner{padding:48px 22px}
+  .gh-watermark{width:220px;height:220px}
+}
 
 /* FOOTER */
-footer{position:relative;z-index:1;background:rgba(237,232,223,.7);border-top:1px solid var(--card-b);padding:48px 0 36px;backdrop-filter:blur(8px)}
-.footer-cta{text-align:center;padding:36px;background:var(--card);border:1px solid var(--card-b);border-radius:var(--r-xl);margin-bottom:36px;box-shadow:var(--shadow);backdrop-filter:blur(10px)}
-.footer-cta h2{font-size:clamp(1.8rem,3.5vw,2.5rem);margin-bottom:12px}
-.footer-cta p{color:var(--mute);margin-bottom:22px;max-width:30em;margin-left:auto;margin-right:auto}
-.footer-row{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:14px;font-size:.81rem;color:var(--faint)}
-.footer-row a{color:var(--faint);text-decoration:none;transition:color .12s}
-.footer-row a:hover{color:var(--ink)}
-
-/* star element */
-.star4{display:inline-block;color:var(--star)}
-.star4::before{content:"✦"}
+footer{padding:34px 0 42px;border-top:1px solid var(--line);background:rgba(246,243,236,.55)}
+.footer-inner{display:flex;justify-content:space-between;align-items:center;gap:18px;flex-wrap:wrap}
+.footer-brand{display:flex;align-items:center;gap:10px;font:700 .82rem var(--display);letter-spacing:.16em;text-transform:uppercase;color:var(--ink)}
+.footer-brand .logo-mark{width:30px;height:30px;box-shadow:none}
+.footer-links{display:flex;gap:18px;flex-wrap:wrap;font-size:.8rem;color:var(--mute)}
+.footer-links a{text-decoration:none;transition:color .12s}
+.footer-links a:hover{color:var(--ink)}
+.footer-meta{font-size:.77rem;color:var(--faint)}
 
 /* SCROLL REVEAL */
-.reveal{opacity:0;transform:translateY(20px);transition:opacity .5s cubic-bezier(.22,1,.36,1),transform .5s cubic-bezier(.22,1,.36,1)}
-.reveal.in{opacity:1;transform:translateY(0)}
-.d1{transition-delay:.07s}.d2{transition-delay:.14s}.d3{transition-delay:.21s}.d4{transition-delay:.28s}.d5{transition-delay:.35s}
+.js .reveal{opacity:0;transform:translateY(18px);transition:opacity .55s cubic-bezier(.22,1,.36,1),transform .55s cubic-bezier(.22,1,.36,1)}
+.js .reveal.in{opacity:1;transform:none}
+.d1{transition-delay:.06s}
+.d2{transition-delay:.12s}
+.d3{transition-delay:.18s}
+.d4{transition-delay:.24s}
+.d5{transition-delay:.3s}
 </style>
 </head>
 <body>
 
-<!-- ═══ COSMIC BACKGROUND ════════════════════════════════════ -->
-<div class="cosmos" aria-hidden="true">
-  <svg viewBox="0 0 1440 900" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg">
-    <!-- Large galaxy arc top-right (blue-gray) -->
-    <g opacity=".55" fill="none" stroke="#8ba8b8">
-      <path d="M900 -60 Q1200 100 1500 300 Q1700 450 1440 600" stroke-width="90" stroke-linecap="round" opacity=".25"/>
-      <path d="M950 -40 Q1220 120 1480 320" stroke-width="30" stroke-linecap="round" opacity=".35"/>
-      <path d="M870 -80 Q1180 80 1460 280" stroke-width="12" stroke-linecap="round" opacity=".5"/>
-    </g>
-    <!-- Large galaxy arc top-right (brown) -->
-    <g opacity=".4" fill="none" stroke="#c88855">
-      <path d="M1100 -100 Q1350 50 1500 250 Q1600 400 1440 550" stroke-width="60" stroke-linecap="round" opacity=".25"/>
-      <path d="M1150 -60 Q1370 80 1510 270" stroke-width="20" stroke-linecap="round" opacity=".45"/>
-    </g>
-    <!-- Large galaxy arc bottom-left (blue-gray) -->
-    <g opacity=".5" fill="none" stroke="#8ba8b8">
-      <path d="M-60 600 Q100 750 300 850 Q500 940 700 900" stroke-width="80" stroke-linecap="round" opacity=".2"/>
-      <path d="M-40 620 Q120 760 320 860" stroke-width="25" stroke-linecap="round" opacity=".35"/>
-      <path d="M-80 580 Q80 730 280 840" stroke-width="10" stroke-linecap="round" opacity=".5"/>
-    </g>
-    <!-- Saturn-like planet top-right -->
-    <g transform="translate(1280 160)">
-      <ellipse cx="0" cy="0" rx="52" ry="52" fill="#7a9aaa" opacity=".5"/>
-      <ellipse cx="0" cy="0" rx="80" ry="22" fill="none" stroke="#8ba8b8" stroke-width="8" opacity=".45"/>
-      <ellipse cx="0" cy="0" rx="90" ry="26" fill="none" stroke="#8ba8b8" stroke-width="3" opacity=".3"/>
-      <ellipse cx="0" cy="0" rx="52" ry="52" fill="none" stroke="#6a8a98" stroke-width="1.5" opacity=".6"/>
-    </g>
-    <!-- Small planet mid-left -->
-    <g transform="translate(100 420)">
-      <circle cx="0" cy="0" r="28" fill="#c87840" opacity=".45"/>
-      <ellipse cx="0" cy="0" rx="44" ry="12" fill="none" stroke="#c88855" stroke-width="5" opacity=".4"/>
-      <circle cx="0" cy="0" r="28" fill="none" stroke="#b06830" stroke-width="1.5" opacity=".5"/>
-    </g>
-    <!-- Tiny planet -->
-    <circle cx="680" cy="80" r="14" fill="#c87840" opacity=".3"/>
-    <ellipse cx="680" cy="80" rx="22" ry="6" fill="none" stroke="#c88855" stroke-width="3" opacity=".28"/>
-    <!-- Clouds (warm sandy) -->
-    <g fill="#d4b060" opacity=".35">
-      <ellipse cx="260" cy="300" rx="60" ry="20"/>
-      <ellipse cx="310" cy="292" rx="40" ry="16"/>
-      <ellipse cx="210" cy="296" rx="34" ry="14"/>
-      <ellipse cx="280" cy="284" rx="28" ry="12"/>
-    </g>
-    <g fill="#d4b060" opacity=".3">
-      <ellipse cx="1050" cy="520" rx="50" ry="17"/>
-      <ellipse cx="1095" cy="513" rx="34" ry="13"/>
-      <ellipse cx="1012" cy="516" rx="28" ry="11"/>
-    </g>
-    <g fill="#d4b060" opacity=".28">
-      <ellipse cx="600" cy="750" rx="55" ry="18"/>
-      <ellipse cx="648" cy="743" rx="38" ry="14"/>
-      <ellipse cx="558" cy="746" rx="30" ry="12"/>
-    </g>
-    <!-- 4-pointed stars -->
-    <g fill="#e8903a" opacity=".55">
-      <path d="M400 190 l4 10 l10 4 l-10 4 l-4 10 l-4-10 l-10-4 l10-4z"/>
-      <path d="M850 350 l3 8 l8 3 l-8 3 l-3 8 l-3-8 l-8-3 l8-3z"/>
-      <path d="M1180 440 l3.5 9 l9 3.5 l-9 3.5 l-3.5 9 l-3.5-9 l-9-3.5 l9-3.5z"/>
-      <path d="M200 650 l3 7.5 l7.5 3 l-7.5 3 l-3 7.5 l-3-7.5 l-7.5-3 l7.5-3z"/>
-      <path d="M720 820 l2.5 6.5 l6.5 2.5 l-6.5 2.5 l-2.5 6.5 l-2.5-6.5 l-6.5-2.5 l6.5-2.5z"/>
-      <path d="M1350 70 l2.5 6.5 l6.5 2.5 l-6.5 2.5 l-2.5 6.5 l-2.5-6.5 l-6.5-2.5 l6.5-2.5z"/>
-      <path d="M50 180 l2 5.5 l5.5 2 l-5.5 2 l-2 5.5 l-2-5.5 l-5.5-2 l5.5-2z"/>
-    </g>
-    <!-- small decorative circles/dots -->
-    <g fill="#8ba8b8" opacity=".3">
-      <circle cx="540" cy="210" r="4"/>
-      <circle cx="560" cy="200" r="2.5"/>
-      <circle cx="522" cy="202" r="2"/>
-      <circle cx="1100" cy="300" r="3.5"/>
-      <circle cx="1118" cy="290" r="2"/>
-      <circle cx="350" cy="700" r="3"/>
-    </g>
-    <!-- smiley-face small planet (nod to the reference) -->
-    <g transform="translate(480 50)" opacity=".35">
-      <circle cx="0" cy="0" r="18" fill="#c88855"/>
-      <circle cx="0" cy="0" r="18" fill="none" stroke="#b07035" stroke-width="1.5"/>
-      <circle cx="-5" cy="-4" r="2.5" fill="#8a5025"/>
-      <circle cx="5" cy="-4" r="2.5" fill="#8a5025"/>
-      <path d="M-5 4 Q0 9 5 4" fill="none" stroke="#8a5025" stroke-width="1.5" stroke-linecap="round"/>
-    </g>
-  </svg>
-</div>
-
-<!-- SVG ICONS -->
+<!-- SVG ICON LIBRARY -->
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
-<symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12.5 4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></symbol>
-<symbol id="i-clock" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="8.5"/><path d="M12 7v5l3 2"/></g></symbol>
-<symbol id="i-bolt" viewBox="0 0 24 24"><path d="M13 2 5 13.5h6L10 22l9-12h-6z" fill="currentColor"/></symbol>
-<symbol id="i-list" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M5 7h14M5 12h14M5 17h9"/></g></symbol>
-<symbol id="i-bars" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M6 20v-5M11 20V8M16 20v-9M21 20V4"/></g></symbol>
-<symbol id="i-alert" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M12 6v8"/><circle cx="12" cy="18.5" r=".6"/></g></symbol>
-<symbol id="i-gh" viewBox="0 0 24 24"><path d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.531 1.032 1.531 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0 1 12 6.844a9.59 9.59 0 0 1 2.504.337c1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.02 10.02 0 0 0 22 12.017C22 6.484 17.522 2 12 2z" fill="currentColor"/></symbol>
-<symbol id="i-timer" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 2.5M9.5 2.5h5M12 2.5v2"/></g></symbol>
-<symbol id="i-cal" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></g></symbol>
-<symbol id="i-habit" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></g></symbol>
-<symbol id="i-insight" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M21 21H4.6A1.6 1.6 0 0 1 3 19.4V3"/><path d="m7 15 4-4 4 4 5-5"/></g></symbol>
-<symbol id="i-home" viewBox="0 0 24 24"><path d="M3 11.5 12 4l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z" fill="currentColor"/></symbol>
+  <radialGradient id="logoBg" cx="35%" cy="25%" r="85%">
+    <stop offset="0" stop-color="#1b2d47"/>
+    <stop offset="1" stop-color="#0a1422"/>
+  </radialGradient>
+
+  <!-- Brand icon recreated from the attached image -->
+  <symbol id="i-logo" viewBox="0 0 64 64">
+    <circle cx="32" cy="32" r="32" fill="url(#logoBg)"/>
+    <circle cx="32" cy="32" r="29.4" fill="none" stroke="#fff" stroke-opacity=".07" stroke-width="1"/>
+    <g stroke="#e8ecf1" stroke-width="2.6" stroke-linecap="round">
+      <path d="M25 15.5v-4.2"/>
+      <path d="M18.2 18.2l-3-3"/>
+      <path d="M34.5 18.6l2.6-3.2"/>
+      <path d="M14.5 25.5h-4.2"/>
+      <path d="M36.5 25.8h3.8"/>
+      <path d="M15.5 34.5l-3.4 2.2"/>
+    </g>
+    <circle cx="24.5" cy="26" r="10.2" fill="#e8ecf1"/>
+    <circle cx="24.5" cy="26" r="7.4" fill="#f7f9fb"/>
+    <g fill="#f4f6f9">
+      <circle cx="43.5" cy="28" r="6.8"/>
+      <circle cx="49" cy="31" r="5.2"/>
+      <rect x="43" y="29.5" width="11" height="6.8" rx="3.4"/>
+    </g>
+    <g fill="#fff">
+      <circle cx="33" cy="40.5" r="10.8"/>
+      <circle cx="23.5" cy="46" r="7.2"/>
+      <rect x="14.5" y="43.2" width="27" height="10.2" rx="5.1"/>
+    </g>
+    <circle cx="51" cy="53.2" r="8" fill="#fff"/>
+    <circle cx="55" cy="50" r="6.8" fill="#0c1728"/>
+    <path d="M49.5 20.5l1.4 3.9 3.9 1.4-3.9 1.4-1.4 3.9-1.4-3.9-3.9-1.4 3.9-1.4z" fill="#fff"/>
+    <path d="M30.5 55.5l1 2.8 2.8 1-2.8 1-1 2.8-1-2.8-2.8-1 2.8-1z" fill="#fff" opacity=".9"/>
+    <path d="M58 57.5l.7 2 2 .7-2 .7-.7 2-.7-2-2-.7 2-.7z" fill="#fff" opacity=".7"/>
+    <circle cx="37" cy="20" r=".9" fill="#fff" opacity=".8"/>
+    <circle cx="57" cy="40" r="1" fill="#fff" opacity=".6"/>
+  </symbol>
+
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12.5 4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-clock" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="8.5"/><path d="M12 7v5l3 2"/></g></symbol>
+  <symbol id="i-bolt" viewBox="0 0 24 24"><path d="M13 2 5 13.5h6L10 22l9-12h-6z" fill="currentColor"/></symbol>
+  <symbol id="i-list" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M5 7h14M5 12h14M5 17h9"/></g></symbol>
+  <symbol id="i-bars" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M6 20v-5M11 20V8M16 20v-9M21 20V4"/></g></symbol>
+  <symbol id="i-gh" viewBox="0 0 24 24"><path d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.531 1.032 1.531 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0 1 12 6.844a9.59 9.59 0 0 1 2.504.337c1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.02 10.02 0 0 0 22 12.017C22 6.484 17.522 2 12 2z" fill="currentColor"/></symbol>
+  <symbol id="i-timer" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 2.5M9.5 2.5h5M12 2.5v2"/></g></symbol>
+  <symbol id="i-cal" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></g></symbol>
+  <symbol id="i-habit" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></g></symbol>
+  <symbol id="i-insight" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M21 21H4.6A1.6 1.6 0 0 1 3 19.4V3"/><path d="m7 15 4-4 4 4 5-5"/></g></symbol>
+  <symbol id="i-home" viewBox="0 0 24 24"><path d="M3 11.5 12 4l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z" fill="currentColor"/></symbol>
 </defs></svg>
 
 <!-- NAV -->
 <nav class="top" aria-label="Primary navigation">
   <div class="nav-inner">
     <a class="logo" href="#top">
-      <svg class="logo-mark" viewBox="0 0 64 64" width="34" height="34" aria-hidden="true">
-        <rect width="64" height="64" rx="16" fill="#1a1810"/>
-        <g stroke="#c8c4b8" stroke-width="2.2" stroke-linecap="round"><path d="M36 24h4M32.5 32.5l2.8 2.8M24 36v4M15.5 32.5l-2.8 2.8M12 24H8M15.5 15.5l-2.8-2.8M24 12V8M32.5 15.5l2.8-2.8"/></g>
-        <circle cx="24" cy="24" r="8" fill="#b0a898"/>
-        <g fill="#efeee8" opacity=".9"><circle cx="43" cy="22" r="4.5"/><circle cx="49" cy="25" r="3.5"/><rect x="40" y="25" width="13" height="3.5" rx="1.75"/></g>
-        <g fill="#fff"><circle cx="25" cy="39" r="7"/><circle cx="34" cy="36.5" r="6"/><rect x="18" y="39" width="24" height="7" rx="3.5"/><circle cx="47" cy="47" r="7.5"/></g>
-        <circle cx="51" cy="44" r="6" fill="#1a1810"/>
-      </svg>
+      <svg class="logo-mark" viewBox="0 0 64 64" aria-hidden="true"><use href="#i-logo"/></svg>
       DAYLINE
     </a>
     <div class="nav-links">
@@ -367,7 +370,7 @@ footer{position:relative;z-index:1;background:rgba(237,232,223,.7);border-top:1p
       <a href="#features">Features</a>
       <a href="#status">Status</a>
       <a href="https://github.com/mydayline" class="gh-link" target="_blank" rel="noopener">
-        <svg width="15" height="15"><use href="#i-gh"/></svg>GitHub
+        <svg width="14" height="14" aria-hidden="true"><use href="#i-gh"/></svg>GitHub
       </a>
     </div>
     <a class="btn-nav" href="#build">Get the app</a>
@@ -375,345 +378,682 @@ footer{position:relative;z-index:1;background:rgba(237,232,223,.7);border-top:1p
 </nav>
 
 <!-- HERO -->
-<div class="hero-section" id="top">
-  <div class="hero-inner">
-    <!-- text side -->
-    <div>
-      <div class="hero-badge"><span class="pulse"></span>Android 8.0+ &nbsp;·&nbsp; v1.0.1 &nbsp;·&nbsp; Offline-first</div>
-      <h1 class="hero-h">Every hour matters.<br><em>Make your day visible.</em></h1>
-      <p class="hero-sub">DAYLINE lays your whole day on one continuous 24-hour canvas — what you're doing now, what comes next, how much time is still open. No account. No network. Nothing leaves your phone.</p>
-      <div class="hero-cta">
-        <a class="btn-primary" href="#build">Install on Android</a>
-        <a class="btn-outline" href="https://github.com/mydayline/DAYLINE" target="_blank" rel="noopener">
-          <svg width="16" height="16"><use href="#i-gh"/></svg>View on GitHub
-        </a>
-      </div>
-      <div class="hero-stats">
-        <div class="stat-chip"><small>Screens</small><b>5 tabs</b></div>
-        <div class="stat-chip"><small>Categories</small><b>10 built-in</b></div>
-        <div class="stat-chip"><small>Account needed</small><b>None</b></div>
-        <div class="stat-chip"><small>Internet perm</small><b>Not declared</b></div>
-      </div>
-    </div>
+<header class="hero" id="top">
+  <div class="hero-art" aria-hidden="true">
+    <svg viewBox="0 0 1440 720" preserveAspectRatio="xMidYMax slice" xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <linearGradient id="hsky" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stop-color="#edf4f2"/>
+          <stop offset=".42" stop-color="#f7f3e9"/>
+          <stop offset=".72" stop-color="#efe4d2"/>
+          <stop offset="1" stop-color="#dfe9e1"/>
+        </linearGradient>
+        <radialGradient id="hsun" cx="50%" cy="50%" r="50%">
+          <stop offset="0" stop-color="#fff4dc" stop-opacity=".95"/>
+          <stop offset=".55" stop-color="#f6d8a8" stop-opacity=".5"/>
+          <stop offset="1" stop-color="#f6d8a8" stop-opacity="0"/>
+        </radialGradient>
+        <linearGradient id="hmtn1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#b9c9d4"/><stop offset="1" stop-color="#93aabb"/></linearGradient>
+        <linearGradient id="hmtn2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8ba6b9"/><stop offset="1" stop-color="#6f8fa5"/></linearGradient>
+        <linearGradient id="hgreen" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#6e9a7e"/><stop offset="1" stop-color="#3d6e59"/></linearGradient>
+        <linearGradient id="hgreen2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3c6e59"/><stop offset="1" stop-color="#1f4438"/></linearGradient>
+        <linearGradient id="hlake" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#cfe3e4"/><stop offset="1" stop-color="#8eb9c0"/></linearGradient>
+      </defs>
 
-    <!-- phone side -->
-    <div>
-      <div class="hero-phone" aria-label="Interactive DAYLINE timeline preview">
-        <div class="ph-head">
-          <div><h3 id="dayName">Today</h3><p>Planned &amp; visible</p></div>
-          <span class="datepill" id="dayDate"></span>
-        </div>
-        <div class="scene" aria-hidden="true">
-          <svg viewBox="0 0 360 130" preserveAspectRatio="xMidYMid slice">
-            <defs>
-              <linearGradient id="csk" x1="0" y1="0" x2="0" y2="1">
-                <stop offset="0" stop-color="#d4c8b8"/>
-                <stop offset=".5" stop-color="#e8dfc8"/>
-                <stop offset="1" stop-color="#c8d8e0"/>
-              </linearGradient>
-            </defs>
-            <rect width="360" height="130" fill="url(#csk)"/>
-            <!-- galaxy swirl suggestion -->
-            <path d="M280 -20 Q340 30 360 100" stroke="#8ba8b8" stroke-width="40" fill="none" stroke-linecap="round" opacity=".3"/>
-            <path d="M300 -10 Q350 40 360 110" stroke="#c88855" stroke-width="15" fill="none" stroke-linecap="round" opacity=".25"/>
-            <!-- planet -->
-            <circle cx="300" cy="38" r="20" fill="#7a9aaa" opacity=".7"/>
-            <ellipse cx="300" cy="38" rx="32" ry="8" fill="none" stroke="#8ba8b8" stroke-width="4" opacity=".6"/>
-            <!-- clouds -->
-            <ellipse cx="80" cy="22" rx="38" ry="13" fill="#d4b870" opacity=".55"/>
-            <ellipse cx="104" cy="16" rx="26" ry="11" fill="#d4b870" opacity=".55"/>
-            <ellipse cx="58" cy="18" rx="20" ry="9" fill="#d4b870" opacity=".5"/>
-            <!-- stars -->
-            <path d="M180 30 l2.5 6.5 l6.5 2.5 l-6.5 2.5 l-2.5 6.5 l-2.5-6.5 l-6.5-2.5 l6.5-2.5z" fill="#e8903a" opacity=".6"/>
-            <path d="M220 55 l2 5 l5 2 l-5 2 l-2 5 l-2-5 l-5-2 l5-2z" fill="#e8903a" opacity=".5"/>
-            <!-- ground -->
-            <path d="M0 95c50-28 90-20 140-2s88 6 130-12 50-4 90 4v45H0z" fill="#8aba7a" opacity=".8"/>
-            <path d="M0 110c60-18 110-8 170 4s110 2 190-12v30H0z" fill="#6aaa5a" opacity=".9"/>
-          </svg>
-        </div>
-        <div class="sbar" aria-live="polite">
-          <span class="ico g" id="stIco"><svg><use href="#i-check"/></svg></span>
-          <div><h4 id="stTitle">On track</h4><p id="stText">Your day is laid out.</p></div>
-        </div>
-        <div class="sec-label">Today's overview</div>
-        <div class="rows">
-          <div class="row"><span class="ico g"><svg><use href="#i-clock"/></svg></span><span>Day passed</span><b id="sPassed">0%</b></div>
-          <div class="row"><span class="ico b"><svg><use href="#i-list"/></svg></span><span>Planned</span><b id="sPlanned">0h</b></div>
-          <div class="row"><span class="ico y"><svg><use href="#i-bolt"/></svg></span><span>Free time</span><b id="sFree">0h</b></div>
-        </div>
-        <div class="seg" role="group" aria-label="Zoom level">
-          <button type="button" data-z="0.55" aria-pressed="false">Compact</button>
-          <button type="button" data-z="1.0" aria-pressed="true">Standard</button>
-          <button type="button" data-z="1.9" aria-pressed="false">Detailed</button>
-        </div>
-        <div class="scroller" id="scroller" tabindex="0" aria-label="24-hour sample day"><div class="day" id="day"></div></div>
-        <p class="detail" id="detail">Select a block for details.</p>
-        <div class="tabbar" aria-hidden="true">
-          <span class="on"><svg><use href="#i-home"/></svg></span>
-          <span><svg><use href="#i-cal"/></svg></span>
-          <span><svg><use href="#i-habit"/></svg></span>
-          <span><svg><use href="#i-timer"/></svg></span>
-          <span><svg><use href="#i-insight"/></svg></span>
-        </div>
-        <p class="cap">Sample schedule — now-line follows your real clock.</p>
-      </div>
-    </div>
+      <rect width="1440" height="720" fill="url(#hsky)"/>
+
+      <!-- sun -->
+      <circle cx="205" cy="215" r="160" fill="url(#hsun)"/>
+      <circle cx="205" cy="215" r="48" fill="#f8e5c2"/>
+      <circle cx="205" cy="215" r="38" fill="#fff3dc" opacity=".85"/>
+      <g stroke="#f0c987" stroke-width="5" stroke-linecap="round" opacity=".55">
+        <path d="M205 140v-22"/><path d="M152 160l-16-16"/><path d="M258 160l16-16"/>
+        <path d="M130 215h-22"/><path d="M280 215h22"/><path d="M152 270l-16 16"/><path d="M258 270l16 16"/>
+      </g>
+
+      <!-- day arc -->
+      <path d="M205 150 Q720 -20 1235 150" fill="none" stroke="#c88040" stroke-width="2" stroke-dasharray="2 12" stroke-linecap="round" opacity=".25"/>
+
+      <!-- moon -->
+      <g transform="translate(1235 150)" opacity=".75">
+        <circle r="40" fill="#fff"/>
+        <circle cx="16" cy="-12" r="34" fill="#edf4f2"/>
+      </g>
+
+      <!-- stars -->
+      <g fill="#c88040" opacity=".5">
+        <path d="M1090 90l3 8 8 3-8 3-3 8-3-8-8-3 8-3z"/>
+        <path d="M1340 95l2.2 6 6 2.2-6 2.2-2.2 6-2.2-6-6-2.2 6-2.2z"/>
+        <path d="M1000 160l2 5 5 2-5 2-2 5-2-5-5-2 5-2z" opacity=".6"/>
+      </g>
+
+      <!-- clouds at edges -->
+      <g fill="#fff" opacity=".6">
+        <ellipse cx="150" cy="290" rx="75" ry="22"/>
+        <ellipse cx="195" cy="278" rx="55" ry="20"/>
+        <ellipse cx="105" cy="280" rx="45" ry="17"/>
+        <ellipse cx="1290" cy="255" rx="65" ry="19"/>
+        <ellipse cx="1330" cy="245" rx="46" ry="16"/>
+        <ellipse cx="1250" cy="247" rx="36" ry="14"/>
+      </g>
+
+      <!-- distant ridge -->
+      <path d="M0 560 L150 455 L260 520 L390 430 L520 535 L650 470 L790 555 L920 460 L1050 530 L1190 425 L1320 510 L1440 450 L1440 720 L0 720 Z" fill="url(#hmtn1)" opacity=".8"/>
+      <g fill="#f8faf9" opacity=".55">
+        <path d="M390 430l38 28-20 4-12-14-16 12-14-8z"/>
+        <path d="M1190 425l42 32-22 4-12-16-18 14-14-8z"/>
+        <path d="M920 460l34 26-18 3-10-12-14 10-12-6z"/>
+      </g>
+
+      <!-- left mountain -->
+      <path d="M-40 650 L170 365 L300 480 L390 420 L540 650 Z" fill="url(#hmtn2)"/>
+      <path d="M170 365l52 54-28 8-16-24-20 28-18-12z" fill="#eef4f5" opacity=".9"/>
+      <path d="M390 420l44 48-24 6-14-20-16 20-14-8z" fill="#eef4f5" opacity=".75"/>
+
+      <!-- right mountain -->
+      <path d="M880 650 L1020 425 L1140 510 L1240 395 L1470 650 Z" fill="url(#hmtn2)"/>
+      <path d="M1240 395l55 58-30 6-14-24-22 28-18-12z" fill="#eef4f5" opacity=".9"/>
+      <path d="M1020 425l46 54-24 6-12-20-18 22-14-8z" fill="#eef4f5" opacity=".75"/>
+
+      <!-- lake / valley -->
+      <path d="M430 630 Q720 560 1010 630 Q1160 660 1300 650 L1440 650 L1440 720 L0 720 L0 650 Q200 660 430 630 Z" fill="url(#hlake)" opacity=".75"/>
+
+      <!-- foreground hills -->
+      <path d="M0 650 Q180 590 360 620 Q520 646 680 615 Q840 585 1000 618 Q1180 654 1440 610 L1440 720 L0 720 Z" fill="url(#hgreen)"/>
+      <path d="M0 688 Q200 646 420 672 Q620 694 820 662 Q1020 632 1220 668 Q1340 688 1440 672 L1440 720 L0 720 Z" fill="url(#hgreen2)"/>
+
+      <!-- trees -->
+      <g fill="#1f4438" opacity=".9">
+        <path d="M80 650l-18 36h36z"/><path d="M112 640l-20 40h40z"/><path d="M146 652l-16 32h32z"/><path d="M178 636l-22 44h44z"/>
+        <path d="M1150 642l-22 44h44z"/><path d="M1184 652l-18 36h36z"/><path d="M1222 636l-22 44h44z"/><path d="M1260 650l-18 36h36z"/><path d="M1300 644l-20 40h40z"/>
+        <path d="M690 632l-16 34h32z"/><path d="M720 624l-18 38h36z"/><path d="M752 634l-16 34h32z"/>
+      </g>
+
+      <!-- subtle timeline ticks -->
+      <g stroke="#fff" stroke-width="1" opacity=".12">
+        <path d="M240 720V560"/><path d="M400 720V540"/><path d="M560 720V570"/>
+        <path d="M720 720V520"/><path d="M880 720V570"/><path d="M1040 720V540"/><path d="M1200 720V560"/>
+      </g>
+    </svg>
   </div>
 
-  <!-- decorative stars in hero -->
-  <div style="position:absolute;top:60px;right:calc(50% - 580px);font-size:1.6rem;color:var(--star);opacity:.7;animation:twinkle 3s ease-in-out infinite" aria-hidden="true">✦</div>
-  <div style="position:absolute;top:120px;left:52%;font-size:1.1rem;color:var(--star);opacity:.5;animation:twinkle 4s ease-in-out infinite;animation-delay:.8s" aria-hidden="true">✦</div>
-  <style>@keyframes twinkle{0%,100%{opacity:.4;transform:scale(1)}50%{opacity:.85;transform:scale(1.15)}}</style>
+  <div class="hero-content">
+    <div class="hero-pill">
+      <svg class="logo-mark" viewBox="0 0 64 64" aria-hidden="true"><use href="#i-logo"/></svg>
+      Android 8.0+ · v1.0.1 · Offline-first
+    </div>
+    <h1 class="hero-h">Make your day<br><em>visible.</em></h1>
+    <p class="hero-kicker">Every hour matters · One 24-hour canvas</p>
+    <p class="hero-sub">DAYLINE lays your whole day on one continuous timeline — what you're doing now, what comes next, and how much time is still open. No account. No network. Nothing leaves your phone.</p>
+    <div class="hero-cta">
+      <a class="btn-primary" href="#build">Install on Android</a>
+      <a class="btn-outline" href="https://github.com/mydayline/DAYLINE" target="_blank" rel="noopener">
+        <svg width="16" height="16" aria-hidden="true"><use href="#i-gh"/></svg>View on GitHub
+      </a>
+    </div>
+  </div>
+</header>
+
+<!-- STATS STRIP -->
+<div class="stats-wrap">
+  <div class="wrap">
+    <div class="stats-strip reveal">
+      <div class="stat"><small>Screens</small><b>5 tabs</b></div>
+      <div class="stat"><small>Categories</small><b>10 built-in</b></div>
+      <div class="stat"><small>Account needed</small><b>None</b></div>
+      <div class="stat"><small>Internet permission</small><b>Not declared</b></div>
+    </div>
+  </div>
 </div>
 
-<!-- ABOUT -->
-<section id="about" class="alt">
+<!-- THREE ILLUSTRATED FEATURES -->
+<section id="features" class="section">
   <div class="wrap">
-    <span class="section-label reveal">What is DAYLINE?</span>
-    <h2 class="section-h reveal">A calendar lists events.<br>DAYLINE shows the day.</h2>
-    <p class="section-sub reveal">Most planners hand you a list of appointments. DAYLINE lays the same information along a vertical 24-hour rule, so a free afternoon looks free and a packed morning looks packed. Everything in one place, nothing in the cloud.</p>
+    <div class="section-head center reveal">
+      <span class="eyebrow">What it does</span>
+      <h2 class="section-h">See the day. Shape it. Understand it.</h2>
+      <p class="section-sub">A calendar lists events. DAYLINE shows the day. Everything is built around one continuous vertical 24-hour canvas — so a free afternoon looks free and a packed morning looks packed.</p>
+    </div>
 
-    <div class="card-grid cols5">
-      <div class="card reveal">
-        <div class="card-icon" style="background:#3b6cc6"><svg><use href="#i-home"/></svg></div>
-        <h3>Today</h3>
-        <p>24-hour Canvas timeline. Zoom levels, now-line, sleep shading, day progress, habit chips.</p>
-      </div>
-      <div class="card reveal d1">
-        <div class="card-icon" style="background:#4a8aaa"><svg><use href="#i-cal"/></svg></div>
-        <h3>Calendar</h3>
-        <p>Month grid overview. Tap any day to jump there. Device calendar events shown read-only.</p>
-      </div>
-      <div class="card reveal d2">
-        <div class="card-icon" style="background:#38a56f"><svg><use href="#i-habit"/></svg></div>
-        <h3>Habits</h3>
-        <p>Daily &amp; weekly habits with targets, streaks and optional reminder at a chosen time.</p>
-      </div>
-      <div class="card reveal d3">
-        <div class="card-icon" style="background:#c88040"><svg><use href="#i-timer"/></svg></div>
-        <h3>Focus</h3>
-        <p>Pomodoro timer — foreground service with ongoing notification, survives backgrounding.</p>
-      </div>
-      <div class="card reveal d4">
-        <div class="card-icon" style="background:#7a69a8"><svg><use href="#i-insight"/></svg></div>
-        <h3>Insights</h3>
-        <p>Day/week/month analytics with donut chart, bar chart, habit streaks and monthly heatmap.</p>
+    <div class="feature-grid">
+      <article class="feature reveal">
+        <div class="thumb">
+          <svg viewBox="0 0 360 420" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <defs>
+              <linearGradient id="t1sky" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0" stop-color="#dfeaf0"/><stop offset=".6" stop-color="#f4efe3"/><stop offset="1" stop-color="#e7e0d0"/>
+              </linearGradient>
+              <linearGradient id="t1hill" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0" stop-color="#7fa98c"/><stop offset="1" stop-color="#3f6f59"/>
+              </linearGradient>
+            </defs>
+            <rect width="360" height="420" fill="url(#t1sky)"/>
+            <circle cx="78" cy="86" r="26" fill="#f6dfba"/>
+            <circle cx="78" cy="86" r="18" fill="#fff2da"/>
+            <g stroke="#edc98f" stroke-width="3" stroke-linecap="round" opacity=".7">
+              <path d="M78 48v-10"/><path d="M50 62l-7-7"/><path d="M106 62l7-7"/><path d="M40 86H30"/>
+            </g>
+            <g fill="#fff" opacity=".85">
+              <ellipse cx="260" cy="78" rx="34" ry="11"/><ellipse cx="280" cy="70" rx="22" ry="9"/>
+            </g>
+            <g transform="translate(305 110)" opacity=".8">
+              <circle r="18" fill="#fff"/><circle cx="7" cy="-5" r="15" fill="#dfeaf0"/>
+            </g>
+            <path d="M0 330 L80 290 L150 320 L220 280 L290 315 L360 295 L360 420 L0 420 Z" fill="#c2d2d8" opacity=".7"/>
+            <path d="M0 360 Q90 325 180 350 Q270 375 360 340 L360 420 L0 420 Z" fill="url(#t1hill)"/>
+
+            <rect x="92" y="128" width="176" height="236" rx="22" fill="#fff" opacity=".95" stroke="#dbe4e8"/>
+            <line x1="128" y1="156" x2="128" y2="336" stroke="#0f1b2d" stroke-width="2" opacity=".18"/>
+            <g stroke="#0f1b2d" stroke-width="1" opacity=".14">
+              <path d="M122 170h12M122 196h12M122 222h12M122 248h12M122 274h12M122 300h12M122 326h12"/>
+            </g>
+            <rect x="142" y="158" width="96" height="26" rx="7" fill="#FFCC80"/>
+            <rect x="142" y="190" width="72" height="28" rx="7" fill="#90CAF9"/>
+            <rect x="142" y="224" width="100" height="30" rx="7" fill="#A5D6A7"/>
+            <rect x="142" y="260" width="80" height="24" rx="7" fill="#CE93D8"/>
+            <rect x="142" y="290" width="94" height="32" rx="7" fill="#F48FB1"/>
+            <g fill="#0f1b2d" opacity=".5">
+              <rect x="150" y="166" width="48" height="4" rx="2"/><rect x="150" y="198" width="36" height="4" rx="2"/>
+              <rect x="150" y="233" width="52" height="4" rx="2"/><rect x="150" y="268" width="34" height="4" rx="2"/>
+              <rect x="150" y="302" width="44" height="4" rx="2"/>
+            </g>
+            <line x1="108" y1="242" x2="252" y2="242" stroke="#d9775f" stroke-width="2"/>
+            <circle cx="108" cy="242" r="4" fill="#d9775f"/>
+            <g fill="#2f5a4a">
+              <path d="M30 390l-14 30h28z"/><path d="M58 382l-16 38h32z"/>
+              <path d="M318 390l-14 30h28z"/><path d="M342 384l-14 34h28z"/>
+            </g>
+          </svg>
+        </div>
+        <h3>See</h3>
+        <p>One continuous view of today.</p>
+        <ul>
+          <li>Hour &amp; half-hour markers, 3 zoom presets + free pinch</li>
+          <li>Live now-line, day progress, optional sleep shading</li>
+          <li>Read-only device calendar events</li>
+        </ul>
+      </article>
+
+      <article class="feature reveal d1">
+        <div class="thumb">
+          <svg viewBox="0 0 360 420" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <defs>
+              <linearGradient id="t2sky" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0" stop-color="#f7f0e4"/><stop offset=".55" stop-color="#f3e3cf"/><stop offset="1" stop-color="#e7d3bb"/>
+              </linearGradient>
+              <linearGradient id="t2hill" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0" stop-color="#c8b391"/><stop offset="1" stop-color="#8f785d"/>
+              </linearGradient>
+            </defs>
+            <rect width="360" height="420" fill="url(#t2sky)"/>
+            <circle cx="294" cy="82" r="36" fill="#f6dfba" opacity=".9"/>
+            <g fill="#fff" opacity=".65">
+              <ellipse cx="86" cy="88" rx="44" ry="13"/><ellipse cx="112" cy="79" rx="28" ry="11"/>
+            </g>
+            <path d="M0 340 Q90 300 180 326 Q270 352 360 314 L360 420 L0 420 Z" fill="url(#t2hill)" opacity=".7"/>
+
+            <rect x="62" y="142" width="236" height="230" rx="24" fill="#fff" stroke="#e5e9ec"/>
+            <circle cx="86" cy="168" r="6" fill="#FFCC80"/>
+            <circle cx="104" cy="168" r="6" fill="#90CAF9"/>
+            <circle cx="122" cy="168" r="6" fill="#A5D6A7"/>
+            <rect x="84" y="190" width="96" height="8" rx="4" fill="#0f1b2d" opacity=".45"/>
+            <rect x="84" y="216" width="70" height="5" rx="2.5" fill="#0f1b2d" opacity=".18"/>
+            <rect x="84" y="242" width="152" height="38" rx="10" fill="#f6f3ec" stroke="#e1e6ea"/>
+            <circle cx="104" cy="261" r="9" fill="#A5D6A7"/>
+            <rect x="122" y="253" width="76" height="6" rx="3" fill="#0f1b2d" opacity=".45"/>
+            <rect x="122" y="265" width="46" height="4" rx="2" fill="#0f1b2d" opacity=".2"/>
+            <rect x="84" y="292" width="152" height="38" rx="10" fill="#f6f3ec" stroke="#e1e6ea"/>
+            <circle cx="104" cy="311" r="9" fill="#90CAF9"/>
+            <rect x="122" y="303" width="90" height="6" rx="3" fill="#0f1b2d" opacity=".45"/>
+            <rect x="122" y="315" width="52" height="4" rx="2" fill="#0f1b2d" opacity=".2"/>
+            <rect x="84" y="338" width="152" height="14" rx="7" fill="#0f1b2d" opacity=".08"/>
+
+            <g transform="translate(28 100)">
+              <rect width="170" height="44" rx="22" fill="#fff" stroke="#dbe4e8"/>
+              <circle cx="24" cy="22" r="11" fill="#3f8f6b"/>
+              <path d="M19 22l4 4 7-8" stroke="#fff" stroke-width="2.2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+              <rect x="44" y="14" width="92" height="5" rx="2.5" fill="#0f1b2d" opacity=".55"/>
+              <rect x="44" y="25" width="58" height="4" rx="2" fill="#0f1b2d" opacity=".22"/>
+            </g>
+            <g transform="translate(220 344)">
+              <rect width="116" height="38" rx="19" fill="#0f1b2d"/>
+              <circle cx="22" cy="19" r="7" fill="none" stroke="#fff" stroke-width="2" stroke-dasharray="3 3"/>
+              <rect x="38" y="16" width="62" height="5" rx="2.5" fill="#fff" opacity=".7"/>
+            </g>
+            <g fill="#6b574c" opacity=".8">
+              <path d="M30 380l-16 32h32z"/><path d="M58 370l-18 42h36z"/><path d="M330 376l-16 34h32z"/>
+            </g>
+          </svg>
+        </div>
+        <h3>Shape</h3>
+        <p>Plan quickly, change easily.</p>
+        <ul>
+          <li>Bottom-sheet editor with category, colour and reminder</li>
+          <li>6 repeat patterns, with edit-this-occurrence or whole-series</li>
+          <li>Habits ticked from chips above the timeline</li>
+        </ul>
+      </article>
+
+      <article class="feature reveal d2">
+        <div class="thumb">
+          <svg viewBox="0 0 360 420" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <defs>
+              <linearGradient id="t3sky" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0" stop-color="#e3f0ea"/><stop offset=".6" stop-color="#eef2e6"/><stop offset="1" stop-color="#dce6dc"/>
+              </linearGradient>
+              <linearGradient id="t3hill" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0" stop-color="#9dc5a8"/><stop offset="1" stop-color="#5a8a70"/>
+              </linearGradient>
+            </defs>
+            <rect width="360" height="420" fill="url(#t3sky)"/>
+            <circle cx="78" cy="84" r="28" fill="#f6dfba" opacity=".9"/>
+            <g fill="#fff" opacity=".75">
+              <ellipse cx="270" cy="76" rx="38" ry="12"/><ellipse cx="292" cy="68" rx="22" ry="9"/>
+            </g>
+            <path d="M0 350 Q100 320 190 342 Q280 364 360 326 L360 420 L0 420 Z" fill="url(#t3hill)" opacity=".7"/>
+
+            <rect x="44" y="126" width="180" height="176" rx="22" fill="#fff" stroke="#e1e8e4"/>
+            <circle cx="134" cy="214" r="48" fill="none" stroke="#e9edf1" stroke-width="16"/>
+            <g transform="rotate(-90 134 214)">
+              <circle cx="134" cy="214" r="48" fill="none" stroke="#FFCC80" stroke-width="16" stroke-dasharray="105 302"/>
+              <circle cx="134" cy="214" r="48" fill="none" stroke="#90CAF9" stroke-width="16" stroke-dasharray="75 302" stroke-dashoffset="-105"/>
+              <circle cx="134" cy="214" r="48" fill="none" stroke="#CE93D8" stroke-width="16" stroke-dasharray="60 302" stroke-dashoffset="-180"/>
+              <circle cx="134" cy="214" r="48" fill="none" stroke="#A5D6A7" stroke-width="16" stroke-dasharray="60 302" stroke-dashoffset="-240"/>
+            </g>
+            <rect x="112" y="204" width="44" height="6" rx="3" fill="#0f1b2d" opacity=".55"/>
+            <rect x="122" y="216" width="24" height="4" rx="2" fill="#0f1b2d" opacity=".25"/>
+
+            <rect x="238" y="152" width="88" height="152" rx="20" fill="#fff" opacity=".96" stroke="#e1e8e4"/>
+            <rect x="254" y="246" width="11" height="38" rx="4" fill="#FFCC80"/>
+            <rect x="272" y="222" width="11" height="62" rx="4" fill="#90CAF9"/>
+            <rect x="290" y="198" width="11" height="86" rx="4" fill="#A5D6A7"/>
+            <rect x="308" y="234" width="11" height="50" rx="4" fill="#CE93D8"/>
+
+            <rect x="70" y="318" width="220" height="68" rx="16" fill="#fff" opacity=".95" stroke="#e1e8e4"/>
+            <g fill="#0f1b2d" opacity=".12">
+              <circle cx="90" cy="338" r="5"/><circle cx="108" cy="338" r="5"/><circle cx="126" cy="338" r="5"/><circle cx="144" cy="338" r="5"/><circle cx="162" cy="338" r="5"/><circle cx="180" cy="338" r="5"/><circle cx="198" cy="338" r="5"/><circle cx="216" cy="338" r="5"/><circle cx="234" cy="338" r="5"/><circle cx="252" cy="338" r="5"/><circle cx="270" cy="338" r="5"/>
+              <circle cx="90" cy="358" r="5"/><circle cx="108" cy="358" r="5"/><circle cx="126" cy="358" r="5"/><circle cx="144" cy="358" r="5"/><circle cx="162" cy="358" r="5"/><circle cx="180" cy="358" r="5"/><circle cx="198" cy="358" r="5"/><circle cx="216" cy="358" r="5"/><circle cx="234" cy="358" r="5"/><circle cx="252" cy="358" r="5"/><circle cx="270" cy="358" r="5"/>
+            </g>
+            <g fill="#c88040" opacity=".8">
+              <circle cx="90" cy="338" r="5"/><circle cx="126" cy="338" r="5"/><circle cx="162" cy="338" r="5"/><circle cx="198" cy="338" r="5"/><circle cx="234" cy="338" r="5"/><circle cx="252" cy="338" r="5"/>
+              <circle cx="108" cy="358" r="5"/><circle cx="144" cy="358" r="5"/><circle cx="180" cy="358" r="5"/><circle cx="216" cy="358" r="5"/><circle cx="270" cy="358" r="5"/>
+            </g>
+            <g fill="#3f8f6b" opacity=".75">
+              <circle cx="144" cy="338" r="5"/><circle cx="216" cy="338" r="5"/><circle cx="270" cy="338" r="5"/>
+              <circle cx="90" cy="358" r="5"/><circle cx="162" cy="358" r="5"/><circle cx="234" cy="358" r="5"/>
+            </g>
+          </svg>
+        </div>
+        <h3>Understand</h3>
+        <p>Real numbers from your data.</p>
+        <ul>
+          <li>Day, week and month insights with donut and bar charts</li>
+          <li>Planned time kept separate from focus timer data</li>
+          <li>Habit streaks and monthly heatmap</li>
+        </ul>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- PRODUCT PREVIEW / ABOUT -->
+<section id="about" class="section alt">
+  <div class="wrap preview-grid">
+    <div class="preview-copy reveal">
+      <span class="eyebrow">The app</span>
+      <h2 class="section-h">A calendar lists events.<br>DAYLINE shows the day.</h2>
+      <p>Most planners hand you a list of appointments. DAYLINE lays the same information along a vertical 24-hour rule, so a free afternoon looks free and a packed morning looks packed.</p>
+      <p>It is offline-first by design: no account, no sync, no cloud. Your day stays on your phone.</p>
+
+      <div class="cat-title">10 built-in categories</div>
+      <div class="cat-wrap" aria-label="Built-in categories">
+        <span class="cat"><span class="cat-dot" style="background:#9FA8DA"></span>Sleep</span>
+        <span class="cat"><span class="cat-dot" style="background:#FFCC80"></span>Routine</span>
+        <span class="cat"><span class="cat-dot" style="background:#A5D6A7"></span>Exercise</span>
+        <span class="cat"><span class="cat-dot" style="background:#90CAF9"></span>Work</span>
+        <span class="cat"><span class="cat-dot" style="background:#CE93D8"></span>Meetings</span>
+        <span class="cat"><span class="cat-dot" style="background:#FFAB91"></span>Meals</span>
+        <span class="cat"><span class="cat-dot" style="background:#E6D28A"></span>Reading &amp; learning</span>
+        <span class="cat"><span class="cat-dot" style="background:#80CBC4"></span>Personal projects</span>
+        <span class="cat"><span class="cat-dot" style="background:#F48FB1"></span>Family</span>
+        <span class="cat"><span class="cat-dot" style="background:#BCAAA4"></span>Personal</span>
       </div>
     </div>
 
-    <div style="margin-top:44px">
-      <span class="section-label reveal">10 built-in categories</span>
-      <div class="cat-wrap reveal">
-        <div class="cat"><div class="cat-dot" style="background:#9FA8DA"></div>Sleep</div>
-        <div class="cat"><div class="cat-dot" style="background:#FFCC80"></div>Routine</div>
-        <div class="cat"><div class="cat-dot" style="background:#A5D6A7"></div>Exercise</div>
-        <div class="cat"><div class="cat-dot" style="background:#90CAF9"></div>Work</div>
-        <div class="cat"><div class="cat-dot" style="background:#CE93D8"></div>Meetings</div>
-        <div class="cat"><div class="cat-dot" style="background:#FFAB91"></div>Meals</div>
-        <div class="cat"><div class="cat-dot" style="background:#E6D28A"></div>Reading &amp; learning</div>
-        <div class="cat"><div class="cat-dot" style="background:#80CBC4"></div>Personal projects</div>
-        <div class="cat"><div class="cat-dot" style="background:#F48FB1"></div>Family</div>
-        <div class="cat"><div class="cat-dot" style="background:#BCAAA4"></div>Personal</div>
+    <div class="reveal d1">
+      <div class="phone-shell">
+        <div class="phone" aria-label="Interactive DAYLINE timeline preview">
+          <div class="phone-notch" aria-hidden="true"></div>
+          <div class="ph-head">
+            <div>
+              <h3 id="dayName">Today</h3>
+              <p>Planned &amp; visible</p>
+            </div>
+            <span class="datepill" id="dayDate"></span>
+          </div>
+
+          <div class="scene" aria-hidden="true">
+            <svg viewBox="0 0 360 130" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg">
+              <defs>
+                <linearGradient id="psky" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0" stop-color="#dfeaf0"/><stop offset=".65" stop-color="#f6f0e3"/><stop offset="1" stop-color="#e6dfcf"/>
+                </linearGradient>
+              </defs>
+              <rect width="360" height="130" fill="url(#psky)"/>
+              <circle cx="56" cy="40" r="28" fill="#f8e3bf" opacity=".55"/>
+              <circle cx="56" cy="40" r="15" fill="#fff3dc"/>
+              <g stroke="#edc98f" stroke-width="3" stroke-linecap="round" opacity=".6">
+                <path d="M56 16v-6"/><path d="M34 24l-5-5"/><path d="M78 24l5-5"/><path d="M26 40h-6"/><path d="M86 40h6"/>
+              </g>
+              <g fill="#fff" opacity=".85">
+                <ellipse cx="130" cy="46" rx="30" ry="10"/><ellipse cx="150" cy="39" rx="20" ry="8"/><ellipse cx="108" cy="40" rx="16" ry="7"/>
+              </g>
+              <g transform="translate(314 36)">
+                <circle r="17" fill="#fff"/><circle cx="7" cy="-5" r="14.5" fill="#e8eef0"/>
+              </g>
+              <g fill="#c88040" opacity=".55">
+                <path d="M250 22l2 5 5 2-5 2-2 5-2-5-5-2 5-2z"/><path d="M282 48l1.5 4 4 1.5-4 1.5-1.5 4-1.5-4-4-1.5 4-1.5z"/>
+              </g>
+              <path d="M0 96 Q70 72 140 88 Q210 104 280 84 Q325 72 360 86 L360 130 L0 130 Z" fill="#8fbf9f"/>
+              <path d="M0 112 Q90 94 180 106 Q270 118 360 102 L360 130 L0 130 Z" fill="#3d6e59"/>
+              <g fill="#1f4438">
+                <path d="M28 108l-12 26h24z"/><path d="M52 100l-14 32h28z"/><path d="M314 106l-12 26h24z"/><path d="M338 100l-14 32h28z"/>
+              </g>
+            </svg>
+          </div>
+
+          <div class="sbar" aria-live="polite">
+            <span class="ico g" id="stIco"><svg aria-hidden="true"><use href="#i-check"/></svg></span>
+            <div>
+              <h4 id="stTitle">On track</h4>
+              <p id="stText">Your day is laid out.</p>
+            </div>
+          </div>
+
+          <div class="sec-label">Today's overview</div>
+          <div class="rows">
+            <div class="row"><span class="ico g"><svg aria-hidden="true"><use href="#i-clock"/></svg></span><span>Day passed</span><b id="sPassed">0%</b></div>
+            <div class="row"><span class="ico b"><svg aria-hidden="true"><use href="#i-list"/></svg></span><span>Planned</span><b id="sPlanned">0h</b></div>
+            <div class="row"><span class="ico y"><svg aria-hidden="true"><use href="#i-bolt"/></svg></span><span>Free time</span><b id="sFree">0h</b></div>
+          </div>
+
+          <div class="seg" role="group" aria-label="Zoom level">
+            <button type="button" data-z="0.55" aria-pressed="false">Compact</button>
+            <button type="button" data-z="1.0" aria-pressed="true">Standard</button>
+            <button type="button" data-z="1.9" aria-pressed="false">Detailed</button>
+          </div>
+
+          <div class="scroller" id="scroller" tabindex="0" aria-label="24-hour sample day"><div class="day" id="day"></div></div>
+          <p class="detail" id="detail">Select a block for details.</p>
+
+          <div class="tabbar" aria-hidden="true">
+            <span class="on"><svg><use href="#i-home"/></svg></span>
+            <span><svg><use href="#i-cal"/></svg></span>
+            <span><svg><use href="#i-habit"/></svg></span>
+            <span><svg><use href="#i-timer"/></svg></span>
+            <span><svg><use href="#i-insight"/></svg></span>
+          </div>
+          <p class="cap">Sample schedule — now-line follows your real clock.</p>
+        </div>
       </div>
     </div>
   </div>
 </section>
 
 <!-- BEFORE / AFTER -->
-<section id="compare">
+<section id="compare" class="section">
   <div class="wrap">
-    <span class="section-label reveal">Before and after</span>
-    <h2 class="section-h reveal">The same day — unplanned, then laid out.</h2>
+    <div class="section-head center reveal">
+      <span class="eyebrow">Before and after</span>
+      <h2 class="section-h">The same day — unplanned, then laid out.</h2>
+      <p class="section-sub">The difference is not more discipline. It is simply being able to see the shape of the day.</p>
+    </div>
+
     <div class="compare">
-      <article class="ph2 before reveal">
-        <div class="ph2-head"><div><h3>Before</h3><p>Unplanned</p></div><span class="datepill">Sample day</span></div>
-        <div class="scene2">
-          <svg viewBox="0 0 320 150" preserveAspectRatio="xMidYMid slice">
-            <defs><linearGradient id="b1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f0d0c0"/><stop offset="1" stop-color="#e0a898"/></linearGradient></defs>
-            <rect width="320" height="150" fill="url(#b1)"/>
-            <g fill="#b88070" opacity=".75"><rect x="130" y="30" width="20" height="68"/><rect x="156" y="18" width="24" height="80"/><rect x="188" y="44" width="20" height="54"/><rect x="216" y="28" width="26" height="72"/><rect x="250" y="52" width="22" height="48"/></g>
-            <rect x="0" y="98" width="320" height="52" fill="#6a4840"/>
-            <rect x="80" y="78" width="76" height="42" rx="4" fill="#2b2820"/>
-            <rect x="86" y="84" width="64" height="28" fill="#8fa0b8"/>
+      <article class="ba-card reveal">
+        <div class="ba-art" aria-hidden="true">
+          <svg viewBox="0 0 640 300" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+              <linearGradient id="basky" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0" stop-color="#f2e4dc"/><stop offset="1" stop-color="#e5cfc4"/>
+              </linearGradient>
+            </defs>
+            <rect width="640" height="300" fill="url(#basky)"/>
+            <circle cx="110" cy="82" r="54" fill="#f6d9c4" opacity=".6"/>
+            <circle cx="110" cy="82" r="32" fill="#fbe8d6" opacity=".8"/>
+            <g fill="#fff" opacity=".35">
+              <ellipse cx="470" cy="70" rx="65" ry="18"/><ellipse cx="515" cy="60" rx="42" ry="15"/>
+            </g>
+            <path d="M0 245 Q120 190 240 225 Q360 260 480 215 Q560 188 640 220 L640 300 L0 300 Z" fill="#cbb4a7" opacity=".75"/>
+            <path d="M0 270 Q160 235 320 258 Q480 280 640 250 L640 300 L0 300 Z" fill="#9c8375" opacity=".85"/>
+            <g opacity=".55">
+              <rect x="180" y="105" width="86" height="28" rx="8" fill="#b99f92" transform="rotate(-8 223 119)"/>
+              <rect x="300" y="80" width="110" height="30" rx="8" fill="#c4aa9c" transform="rotate(5 355 95)"/>
+              <rect x="430" y="120" width="76" height="26" rx="8" fill="#b3988b" transform="rotate(-4 468 133)"/>
+              <rect x="250" y="165" width="96" height="28" rx="8" fill="#c9b1a4" transform="rotate(7 298 179)"/>
+            </g>
+            <line x1="320" y1="60" x2="320" y2="250" stroke="#8a6f62" stroke-width="2" stroke-dasharray="4 8" opacity=".4"/>
+            <g fill="#8a6f62" opacity=".5">
+              <circle cx="320" cy="60" r="4"/><circle cx="320" cy="250" r="4"/>
+            </g>
+            <g fill="#6b574c" opacity=".7">
+              <path d="M36 250l-16 32h32z"/><path d="M66 240l-18 42h36z"/><path d="M600 246l-16 34h32z"/><path d="M624 236l-18 44h36z"/>
+            </g>
           </svg>
         </div>
-        <div class="sbar2"><span class="ico r"><svg><use href="#i-alert"/></svg></span><div><h4 style="margin:0;font-size:.9rem">Nothing planned</h4><p style="margin:1px 0 0;font-size:.76rem;color:var(--mute)">Hours slip by without a shape.</p></div></div>
-        <div style="margin-top:12px" class="rows">
-          <div class="row"><span class="ico r"><svg><use href="#i-list"/></svg></span><span>Planned</span><b>0h</b></div>
-          <div class="row"><span class="ico o"><svg><use href="#i-clock"/></svg></span><span>Free time</span><b>24h</b></div>
-          <div class="row"><span class="ico l"><svg><use href="#i-bolt"/></svg></span><span>Next activity</span><b>None</b></div>
+        <div class="ba-body">
+          <div class="ba-top">
+            <h3>Before</h3>
+            <span class="tag before">Unplanned</span>
+          </div>
+          <div class="ba-rows">
+            <div class="ba-row"><span>Planned</span><b>0h</b></div>
+            <div class="ba-row"><span>Free time</span><b>24h</b></div>
+            <div class="ba-row"><span>Next activity</span><b>None</b></div>
+          </div>
         </div>
       </article>
-      <article class="ph2 after reveal d2">
-        <div class="ph2-head"><div><h3>After</h3><p>Laid out on the timeline</p></div><span class="datepill">Sample day</span></div>
-        <div class="scene2">
-          <svg viewBox="0 0 320 150" preserveAspectRatio="xMidYMid slice">
-            <defs><linearGradient id="b2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#c8d8e0"/><stop offset="1" stop-color="#d8e8d0"/></linearGradient></defs>
-            <rect width="320" height="150" fill="url(#b2)"/>
-            <!-- galaxy swirl -->
-            <path d="M240 -10 Q290 30 310 90" stroke="#8ba8b8" stroke-width="30" fill="none" stroke-linecap="round" opacity=".3"/>
-            <circle cx="260" cy="38" r="18" fill="#7a9aaa" opacity=".6"/>
-            <ellipse cx="260" cy="38" rx="28" ry="7" fill="none" stroke="#8ba8b8" stroke-width="3" opacity=".5"/>
-            <!-- clouds -->
-            <ellipse cx="60" cy="22" rx="30" ry="10" fill="#d4b870" opacity=".5"/>
-            <ellipse cx="76" cy="16" rx="20" ry="8" fill="#d4b870" opacity=".5"/>
-            <!-- ground -->
-            <path d="M0 100c50-36 96-28 144-4s88 6 120-10 36-4 56 4v60H0z" fill="#9fcfb0"/>
-            <path d="M0 118c60-20 118-8 172 6s100 0 148-14v46H0z" fill="#6aaa5a"/>
+
+      <article class="ba-card reveal d1">
+        <div class="ba-art" aria-hidden="true">
+          <svg viewBox="0 0 640 300" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+              <linearGradient id="basky2" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0" stop-color="#dfeaf0"/><stop offset=".6" stop-color="#f6f0e3"/><stop offset="1" stop-color="#e7e0d0"/>
+              </linearGradient>
+              <linearGradient id="bahill" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0" stop-color="#86b196"/><stop offset="1" stop-color="#3d6e59"/>
+              </linearGradient>
+              <linearGradient id="bahill2" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0" stop-color="#3c6e59"/><stop offset="1" stop-color="#1f4438"/>
+              </linearGradient>
+            </defs>
+            <rect width="640" height="300" fill="url(#basky2)"/>
+            <circle cx="96" cy="78" r="48" fill="#f8e3bf" opacity=".55"/>
+            <circle cx="96" cy="78" r="26" fill="#fff3dc"/>
+            <g stroke="#edc98f" stroke-width="4" stroke-linecap="round" opacity=".55">
+              <path d="M96 36v-12"/><path d="M58 48l-9-9"/><path d="M134 48l9-9"/><path d="M48 78H36"/><path d="M144 78h12"/>
+            </g>
+            <g fill="#fff" opacity=".8">
+              <ellipse cx="190" cy="66" rx="46" ry="14"/><ellipse cx="220" cy="55" rx="30" ry="11"/><ellipse cx="158" cy="58" rx="22" ry="9"/>
+            </g>
+            <g transform="translate(566 66)">
+              <circle r="24" fill="#fff"/><circle cx="10" cy="-7" r="20" fill="#e8eef0"/>
+            </g>
+            <g fill="#c88040" opacity=".5">
+              <path d="M490 44l2.4 6.6 6.6 2.4-6.6 2.4-2.4 6.6-2.4-6.6-6.6-2.4 6.6-2.4z"/>
+              <path d="M610 108l1.8 5 5 1.8-5 1.8-1.8 5-1.8-5-5-1.8 5-1.8z"/>
+            </g>
+            <path d="M0 228 L110 178 L190 214 L280 172 L380 222 L470 182 L560 220 L640 188 L640 300 L0 300 Z" fill="#b9c9d4" opacity=".7"/>
+            <path d="M0 254 Q130 218 250 240 Q380 264 500 232 Q580 212 640 232 L640 300 L0 300 Z" fill="url(#bahill)"/>
+            <path d="M0 276 Q160 250 320 266 Q480 282 640 258 L640 300 L0 300 Z" fill="url(#bahill2)"/>
+
+            <!-- planned timeline blocks -->
+            <line x1="270" y1="76" x2="270" y2="258" stroke="#0f1b2d" stroke-width="2" opacity=".18"/>
+            <g>
+              <rect x="286" y="82" width="164" height="22" rx="7" fill="#FFCC80"/>
+              <rect x="286" y="110" width="164" height="24" rx="7" fill="#90CAF9"/>
+              <rect x="286" y="140" width="164" height="22" rx="7" fill="#A5D6A7"/>
+              <rect x="286" y="168" width="164" height="24" rx="7" fill="#CE93D8"/>
+              <rect x="286" y="198" width="164" height="22" rx="7" fill="#FFAB91"/>
+              <rect x="286" y="226" width="164" height="24" rx="7" fill="#E6D28A"/>
+              <g fill="#0f1b2d" opacity=".38">
+                <rect x="298" y="90" width="68" height="4" rx="2"/><rect x="298" y="118" width="52" height="4" rx="2"/>
+                <rect x="298" y="148" width="76" height="4" rx="2"/><rect x="298" y="176" width="60" height="4" rx="2"/>
+                <rect x="298" y="206" width="44" height="4" rx="2"/><rect x="298" y="234" width="72" height="4" rx="2"/>
+              </g>
+            </g>
+            <line x1="252" y1="138" x2="490" y2="138" stroke="#d9775f" stroke-width="2"/>
+            <circle cx="252" cy="138" r="4" fill="#d9775f"/>
+            <g fill="#1f4438">
+              <path d="M38 248l-14 30h28z"/><path d="M66 238l-16 40h32z"/><path d="M572 246l-14 32h28z"/><path d="M600 236l-16 42h32z"/>
+            </g>
           </svg>
         </div>
-        <div class="sbar2"><span class="ico g"><svg><use href="#i-check"/></svg></span><div><h4 style="margin:0;font-size:.9rem">Day is visible</h4><p style="margin:1px 0 0;font-size:.76rem;color:var(--mute)">You can see what's next and what's open.</p></div></div>
-        <div style="margin-top:12px" class="rows">
-          <div class="row"><span class="ico g"><svg><use href="#i-check"/></svg></span><span>Planned</span><b style="color:var(--mint)">8h 15m</b></div>
-          <div class="row"><span class="ico b"><svg><use href="#i-clock"/></svg></span><span>Free time</span><b>15h 45m</b></div>
-          <div class="row"><span class="ico y"><svg><use href="#i-bolt"/></svg></span><span>Next activity</span><b>Lunch</b></div>
+        <div class="ba-body">
+          <div class="ba-top">
+            <h3>After</h3>
+            <span class="tag after">Laid out</span>
+          </div>
+          <div class="ba-rows">
+            <div class="ba-row"><span>Planned</span><b style="color:var(--green)">8h 15m</b></div>
+            <div class="ba-row"><span>Free time</span><b>15h 45m</b></div>
+            <div class="ba-row"><span>Next activity</span><b>Lunch</b></div>
+          </div>
         </div>
       </article>
     </div>
-    <p style="font-size:.79rem;color:var(--faint);text-align:center;margin-top:12px" class="reveal">Sample figures for illustration — not measured results.</p>
+    <p class="fine reveal">Sample figures for illustration — not measured results.</p>
   </div>
 </section>
 
-<!-- FEATURES -->
-<section class="alt" id="features">
-  <div class="wrap">
-    <span class="section-label reveal">Features</span>
-    <h2 class="section-h reveal">See the day. Shape it. Understand it.</h2>
-    <div class="card-grid cols3">
-      <div class="card reveal">
-        <div class="card-icon" style="background:#3b6cc6"><svg><use href="#i-clock"/></svg></div>
-        <h3>See</h3><p>One continuous view of today.</p>
-        <ul>
-          <li>Hour &amp; half-hour markers, 3 zoom presets + free pinch (0.6–4.0 dp/min)</li>
-          <li>Free-time labels, optional sleep shading</li>
-          <li>Live now-line, day progress bar</li>
-          <li>Device calendar events read-only</li>
-          <li>12h or 24h clock, configurable week start</li>
-        </ul>
-      </div>
-      <div class="card reveal d2">
-        <div class="card-icon" style="background:#7a69a8"><svg><use href="#i-list"/></svg></div>
-        <h3>Shape</h3><p>Plan quickly, change easily.</p>
-        <ul>
-          <li>Bottom-sheet editor with category, colour and reminder</li>
-          <li>6 repeat patterns: Daily, Weekly, Weekdays, Weekends, Monthly, Custom days</li>
-          <li>Recurrence interval, end date and occurrence count supported</li>
-          <li>Edit this occurrence only or the whole series</li>
-          <li>Habits ticked from chips above the timeline</li>
-        </ul>
-      </div>
-      <div class="card reveal d3">
-        <div class="card-icon" style="background:#38a56f"><svg><use href="#i-bars"/></svg></div>
-        <h3>Understand</h3><p>Real numbers from your data.</p>
-        <ul>
-          <li>Day, week and month insights: donut and bar charts</li>
-          <li>Planned time kept separate from focus timer data</li>
-          <li>Habit streaks and monthly heatmap</li>
-          <li>Focus timer as a foreground service with ongoing notification</li>
-        </ul>
-      </div>
+<!-- QUICK ADD -->
+<section id="quickadd" class="section alt">
+  <div class="wrap quick-grid">
+    <div class="section-head reveal">
+      <span class="eyebrow">Quick add</span>
+      <h2 class="section-h">Type it in plain words.</h2>
+      <p class="section-sub">No AI service, no network call. DAYLINE parses times, durations and repeat patterns on-device. Try one of these examples.</p>
     </div>
 
-    <div style="margin-top:52px">
-      <span class="section-label reveal">Quick add</span>
-      <h2 class="section-h reveal" style="font-size:clamp(1.5rem,2.8vw,2rem);margin-bottom:14px">Type it in plain words. No AI service needed.</h2>
-      <div class="qa-grid">
-        <div class="qa-row reveal"><code>Gym tomorrow at 7 AM for 1 hour</code><span class="arrow">→</span><span class="res">Gym · tomorrow 7:00–8:00</span></div>
-        <div class="qa-row reveal"><code>Read from 9 PM to 9:30 PM</code><span class="arrow">→</span><span class="res">Read · today 21:00–21:30</span></div>
-        <div class="qa-row reveal"><code>Team meeting Monday at 10 AM</code><span class="arrow">→</span><span class="res">Team meeting · next Monday 10:00–11:00</span></div>
-        <div class="qa-row reveal"><code>Yoga every Tuesday at 6pm</code><span class="arrow">→</span><span class="res">Yoga · repeats weekly on Tuesday</span></div>
-      </div>
-    </div>
-
-    <div style="margin-top:52px">
-      <span class="section-label reveal">Facts</span>
-      <h2 class="section-h reveal" style="font-size:clamp(1.5rem,2.8vw,2rem);margin-bottom:18px">Numbers you can check in the source.</h2>
-      <div class="facts-grid">
-        <div class="fact reveal"><div class="v">24h</div><div class="l">Continuous timeline</div><div class="d">Days of 23 or 25 hours around daylight saving handled correctly.</div></div>
-        <div class="fact reveal d1"><div class="v">3</div><div class="l">Zoom presets</div><div class="d">Compact, Standard, Detailed — plus free pinch from 0.6 to 4.0 dp/min.</div></div>
-        <div class="fact reveal d2"><div class="v">6</div><div class="l">Repeat patterns</div><div class="d">Daily, Weekly, Weekdays, Weekends, Custom days, Monthly — with interval, end-date and count.</div></div>
-        <div class="fact reveal d3"><div class="v">5</div><div class="l">Notification types</div><div class="d">Upcoming, starting now, habit, focus finished, daily plan summary.</div></div>
-        <div class="fact reveal d4"><div class="v">10</div><div class="l">Built-in categories</div><div class="d">Sleep, Routine, Exercise, Work, Meetings, Meals, Learning, Projects, Family, Personal.</div></div>
-        <div class="fact reveal d5"><div class="v">0</div><div class="l">Internet permissions</div><div class="d">No INTERNET permission declared. Everything stays on your device.</div></div>
-      </div>
+    <div class="qa-list reveal d1">
+      <div class="qa-row"><code>Gym tomorrow at 7 AM for 1 hour</code><span class="arrow">→</span><span class="res">Gym · tomorrow 7:00–8:00</span></div>
+      <div class="qa-row"><code>Read from 9 PM to 9:30 PM</code><span class="arrow">→</span><span class="res">Read · today 21:00–21:30</span></div>
+      <div class="qa-row"><code>Team meeting Monday at 10 AM</code><span class="arrow">→</span><span class="res">Team meeting · next Monday 10:00–11:00</span></div>
+      <div class="qa-row"><code>Yoga every Tuesday at 6pm</code><span class="arrow">→</span><span class="res">Yoga · repeats weekly on Tuesday</span></div>
     </div>
   </div>
 </section>
 
-<!-- GITHUB -->
-<section>
+<!-- FACTS -->
+<section id="facts" class="section">
   <div class="wrap">
-    <div class="gh-banner reveal">
-      <span class="gh-banner star4" style="top:28px;right:80px">✦</span>
-      <span class="gh-banner star4" style="top:60px;left:60px;font-size:.9rem">✦</span>
-      <span class="gh-banner star4" style="bottom:36px;right:160px;font-size:.8rem">✦</span>
-      <svg width="44" height="44" style="margin:0 auto 16px;display:block"><use href="#i-gh"/></svg>
-      <h2>Open source on GitHub</h2>
-      <p>Browse the source, run the CI workflow, or download the debug APK directly from GitHub Actions artifacts. The workflow builds and tests on every push to main.</p>
-      <a class="btn-gh" href="https://github.com/mydayline/DAYLINE" target="_blank" rel="noopener">
-        <svg width="18" height="18"><use href="#i-gh"/></svg>mydayline / DAYLINE
-      </a>
-      <div class="gh-meta">
-        <span class="gh-pill"><svg width="13" height="13"><use href="#i-bolt"/></svg>Kotlin · Jetpack Compose</span>
-        <span class="gh-pill"><svg width="13" height="13"><use href="#i-check"/></svg>GitHub Actions CI on every push</span>
-        <span class="gh-pill"><svg width="13" height="13"><use href="#i-bolt"/></svg>Debug APK as workflow artifact</span>
-        <span class="gh-pill">minSdk 26 · targetSdk 35</span>
-      </div>
+    <div class="section-head center reveal">
+      <span class="eyebrow">Facts</span>
+      <h2 class="section-h">Numbers you can check in the source.</h2>
+    </div>
+
+    <div class="facts-grid">
+      <div class="fact reveal"><div class="v">24h</div><div class="l">Continuous timeline</div><div class="d">Days of 23 or 25 hours around daylight saving handled correctly.</div></div>
+      <div class="fact reveal d1"><div class="v">3</div><div class="l">Zoom presets</div><div class="d">Compact, Standard, Detailed — plus free pinch from 0.6 to 4.0 dp/min.</div></div>
+      <div class="fact reveal d2"><div class="v">6</div><div class="l">Repeat patterns</div><div class="d">Daily, Weekly, Weekdays, Weekends, Custom days, Monthly — with interval, end-date and count.</div></div>
+      <div class="fact reveal d3"><div class="v">5</div><div class="l">Notification types</div><div class="d">Upcoming, starting now, habit, focus finished, daily plan summary.</div></div>
+      <div class="fact reveal d4"><div class="v">10</div><div class="l">Built-in categories</div><div class="d">Sleep, Routine, Exercise, Work, Meetings, Meals, Learning, Projects, Family, Personal.</div></div>
+      <div class="fact reveal d5"><div class="v">0</div><div class="l">Internet permissions</div><div class="d">No INTERNET permission declared. Everything stays on your device.</div></div>
     </div>
   </div>
 </section>
 
 <!-- STATUS -->
-<section class="alt" id="status">
+<section id="status" class="section alt">
   <div class="wrap">
-    <span class="section-label reveal">Build status</span>
-    <h2 class="section-h reveal">What's verified, and what hasn't been yet.</h2>
+    <div class="section-head reveal">
+      <span class="eyebrow">Build status</span>
+      <h2 class="section-h">What's verified, and what hasn't been yet.</h2>
+      <p class="section-sub">No inflated claims. Everything below reflects the actual state of the project.</p>
+    </div>
+
     <ul class="status-list">
-      <li class="sl-item sl-done reveal"><div class="sl-icon"><svg><use href="#i-check"/></svg></div><div class="sl-body"><h3>Core logic compiled and tested <span class="st-badge done-b">PASSED</span></h3><p>Recurrence, timeline layout, quick-add parsing, habit streaks, focus timer, analytics, reminder planning and backup compiled and unit-tested — including midnight-crossing activities, leap-year month ends and daylight-saving days.</p></div></li>
-      <li class="sl-item sl-done reveal"><div class="sl-icon"><svg><use href="#i-check"/></svg></div><div class="sl-body"><h3>Android app written and built <span class="st-badge done-b">BUILT</span></h3><p>All 5 screens, Room database, DataStore, Hilt, WorkManager, focus foreground service, notifications and calendar import written and compiled into a debug APK (package app.dayline, v1.0.1).</p></div></li>
-      <li class="sl-item sl-done reveal"><div class="sl-icon"><svg><use href="#i-check"/></svg></div><div class="sl-body"><h3>GitHub Actions CI configured <span class="st-badge done-b">ACTIVE</span></h3><p>On every push to main: domain tests → app unit tests → lint → assembleDebug → assembleRelease. Debug APK uploaded as a workflow artifact. Instrumented tests run on API 34 emulator.</p></div></li>
-      <li class="sl-item sl-todo reveal"><div class="sl-icon"><svg><use href="#i-clock"/></svg></div><div class="sl-body"><h3>Device testing <span class="st-badge todo-b">PENDING</span></h3><p>Gesture feel, performance, reminders, focus timer behaviour and calendar import still need testing on real hardware.</p></div></li>
-      <li class="sl-item sl-todo reveal"><div class="sl-icon"><svg><use href="#i-clock"/></svg></div><div class="sl-body"><h3>Play Store release <span class="st-badge todo-b">NOT YET</span></h3><p>Release signing and store listing not configured. Build from source or download the debug APK from GitHub Actions artifacts.</p></div></li>
+      <li class="sl-item sl-done reveal">
+        <div class="sl-icon"><svg aria-hidden="true"><use href="#i-check"/></svg></div>
+        <div class="sl-body">
+          <h3>Core logic compiled and tested <span class="st-badge done-b">Passed</span></h3>
+          <p>Recurrence, timeline layout, quick-add parsing, habit streaks, focus timer, analytics, reminder planning and backup compiled and unit-tested — including midnight-crossing activities, leap-year month ends and daylight-saving days.</p>
+        </div>
+      </li>
+      <li class="sl-item sl-done reveal d1">
+        <div class="sl-icon"><svg aria-hidden="true"><use href="#i-check"/></svg></div>
+        <div class="sl-body">
+          <h3>Android app written and built <span class="st-badge done-b">Built</span></h3>
+          <p>All 5 screens, Room database, DataStore, Hilt, WorkManager, focus foreground service, notifications and calendar import written and compiled into a debug APK (package app.dayline, v1.0.1).</p>
+        </div>
+      </li>
+      <li class="sl-item sl-done reveal d2">
+        <div class="sl-icon"><svg aria-hidden="true"><use href="#i-check"/></svg></div>
+        <div class="sl-body">
+          <h3>GitHub Actions CI configured <span class="st-badge done-b">Active</span></h3>
+          <p>On every push to main: domain tests → app unit tests → lint → assembleDebug → assembleRelease. Debug APK uploaded as a workflow artifact. Instrumented tests run on API 34 emulator.</p>
+        </div>
+      </li>
+      <li class="sl-item sl-todo reveal">
+        <div class="sl-icon"><svg aria-hidden="true"><use href="#i-clock"/></svg></div>
+        <div class="sl-body">
+          <h3>Device testing <span class="st-badge todo-b">Pending</span></h3>
+          <p>Gesture feel, performance, reminders, focus timer behaviour and calendar import still need testing on real hardware.</p>
+        </div>
+      </li>
+      <li class="sl-item sl-todo reveal d1">
+        <div class="sl-icon"><svg aria-hidden="true"><use href="#i-clock"/></svg></div>
+        <div class="sl-body">
+          <h3>Play Store release <span class="st-badge todo-b">Not yet</span></h3>
+          <p>Release signing and store listing not configured. Build from source or download the debug APK from GitHub Actions artifacts.</p>
+        </div>
+      </li>
     </ul>
   </div>
 </section>
 
 <!-- BUILD -->
-<section id="build">
+<section id="build" class="section">
   <div class="wrap">
-    <span class="section-label reveal">Get the app</span>
-    <h2 class="section-h reveal">Install the debug build, or build it yourself.</h2>
-    <div class="build-box reveal">
+    <div class="section-head reveal">
+      <span class="eyebrow">Get the app</span>
+      <h2 class="section-h">Install the debug build, or build it yourself.</h2>
+    </div>
+
+    <div class="build-steps reveal">
       <h3>Install from GitHub Actions</h3>
-      <p style="color:var(--mute);margin:6px 0 0;font-size:.91rem">Every push to main triggers the CI workflow. When it passes, a <b>debug-apk</b> artifact is attached — download, copy to your phone, enable "Install unknown apps" and tap Install. Requires Android 8.0+.</p>
+      <p>Every push to main triggers the CI workflow. When it passes, a <b>debug-apk</b> artifact is attached — download, copy to your phone, enable “Install unknown apps” and tap Install. Requires Android 8.0+.</p>
       <ol>
-        <li>Open <a href="https://github.com/mydayline/DAYLINE/actions" target="_blank" rel="noopener" style="color:var(--amber)">github.com/mydayline/DAYLINE/actions</a> and open the latest passing run.</li>
+        <li>Open <a href="https://github.com/mydayline/DAYLINE/actions" target="_blank" rel="noopener">github.com/mydayline/DAYLINE/actions</a> and open the latest passing run.</li>
         <li>Download the <b>debug-apk</b> artifact, unzip, copy the APK to your Android phone.</li>
-        <li>Allow "Install unknown apps" for your file manager, open the APK, tap Install.</li>
+        <li>Allow “Install unknown apps” for your file manager, open the APK, tap Install.</li>
         <li>Open DAYLINE and complete the welcome setup.</li>
       </ol>
     </div>
-    <div class="card-grid cols3">
-      <div class="card reveal">
-        <div class="card-icon" style="background:#7a69a8"><svg><use href="#i-list"/></svg></div>
+
+    <div class="build-grid">
+      <div class="build-card reveal">
+        <div class="card-icon" style="background:#7a69a8"><svg aria-hidden="true"><use href="#i-list"/></svg></div>
         <h3>Android Studio</h3>
         <p>Open the project folder, let Gradle sync, then <b>Build → Build APK(s)</b>.</p>
       </div>
-      <div class="card reveal d2">
-        <div class="card-icon" style="background:#38a56f"><svg><use href="#i-bolt"/></svg></div>
+      <div class="build-card reveal d1">
+        <div class="card-icon" style="background:#38a56f"><svg aria-hidden="true"><use href="#i-bolt"/></svg></div>
         <h3>Command line</h3>
-        <p style="margin-bottom:7px">JDK 17 and Android SDK 35 required:</p>
+        <p style="margin-bottom:8px">JDK 17 and Android SDK 35 required:</p>
         <div class="cmd-wrap"><code id="c1">./gradlew :app:assembleDebug</code><button type="button" data-copy="c1">Copy</button></div>
-        <div class="cmd-wrap" style="margin-top:5px"><code id="c2">./gradlew :domain:test</code><button type="button" data-copy="c2">Copy</button></div>
+        <div class="cmd-wrap"><code id="c2">./gradlew :domain:test</code><button type="button" data-copy="c2">Copy</button></div>
       </div>
-      <div class="card reveal d3">
-        <div class="card-icon" style="background:#1a1810"><svg><use href="#i-gh"/></svg></div>
+      <div class="build-card reveal d2">
+        <div class="card-icon" style="background:#0f1b2d"><svg aria-hidden="true"><use href="#i-gh"/></svg></div>
         <h3>GitHub Actions</h3>
         <p>Push to <code style="font-size:.82em">main</code>. The CI workflow builds both debug and release APKs and attaches the debug build as a <b>debug-apk</b> artifact.</p>
       </div>
     </div>
-    <div style="margin-top:34px" class="reveal">
-      <span class="section-label">Known limits</span>
+
+    <div class="limits-wrap reveal">
+      <span class="eyebrow">Known limits</span>
       <ul class="limits">
         <li>Debug build only — not signed for release or Play Store.</li>
         <li>Exact alarms need SCHEDULE_EXACT_ALARM permission on Android 12+.</li>
@@ -726,24 +1066,41 @@ footer{position:relative;z-index:1;background:rgba(237,232,223,.7);border-top:1p
   </div>
 </section>
 
-<!-- FOOTER -->
-<footer>
+<!-- GITHUB BANNER -->
+<section class="section gh-section">
   <div class="wrap">
-    <div class="footer-cta reveal">
-      <h2>Make your day visible. <span style="color:var(--star)">✦</span></h2>
-      <p>DAYLINE is offline-first, free and open source. No account, no cloud, nothing leaves your phone.</p>
-      <div style="display:flex;flex-wrap:wrap;gap:12px;justify-content:center">
-        <a class="btn-primary" href="https://github.com/mydayline/DAYLINE" target="_blank" rel="noopener">
-          <svg width="17" height="17"><use href="#i-gh"/></svg>View on GitHub
-        </a>
-        <a class="btn-outline" href="#top">Back to top</a>
+    <div class="gh-banner reveal">
+      <svg class="gh-watermark" viewBox="0 0 64 64" aria-hidden="true"><use href="#i-logo"/></svg>
+      <svg class="gh-icon" viewBox="0 0 64 64" aria-hidden="true"><use href="#i-logo"/></svg>
+      <h2>Open source on GitHub</h2>
+      <p>Browse the source, run the CI workflow, or download the debug APK directly from GitHub Actions artifacts. The workflow builds and tests on every push to main.</p>
+      <a class="btn-gh" href="https://github.com/mydayline/DAYLINE" target="_blank" rel="noopener">
+        <svg width="18" height="18" aria-hidden="true"><use href="#i-gh"/></svg>mydayline / DAYLINE
+      </a>
+      <div class="gh-meta">
+        <span class="gh-pill"><svg width="13" height="13" aria-hidden="true"><use href="#i-bolt"/></svg>Kotlin · Jetpack Compose</span>
+        <span class="gh-pill"><svg width="13" height="13" aria-hidden="true"><use href="#i-check"/></svg>GitHub Actions CI on every push</span>
+        <span class="gh-pill"><svg width="13" height="13" aria-hidden="true"><use href="#i-bolt"/></svg>Debug APK as workflow artifact</span>
+        <span class="gh-pill">minSdk 26 · targetSdk 35</span>
       </div>
     </div>
-    <div class="footer-row">
-      <span>DAYLINE · Visualize Your Day</span>
-      <a href="https://github.com/mydayline/DAYLINE" target="_blank" rel="noopener">github.com/mydayline/DAYLINE</a>
-      <span>v1.0.1 · Android 8.0+</span>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="wrap footer-inner">
+    <div class="footer-brand">
+      <svg class="logo-mark" viewBox="0 0 64 64" aria-hidden="true"><use href="#i-logo"/></svg>
+      DAYLINE
     </div>
+    <div class="footer-links">
+      <a href="#about">About</a>
+      <a href="#features">Features</a>
+      <a href="#status">Status</a>
+      <a href="https://github.com/mydayline/DAYLINE" target="_blank" rel="noopener">github.com/mydayline/DAYLINE</a>
+    </div>
+    <div class="footer-meta">v1.0.1 · Android 8.0+ · Offline-first</div>
   </div>
 </footer>
 
@@ -762,72 +1119,155 @@ footer{position:relative;z-index:1;background:rgba(237,232,223,.7);border-top:1p
   ];
   var scale=1.0,sel=null;
   var dayEl=document.getElementById('day'),sc=document.getElementById('scroller'),detEl=document.getElementById('detail');
-  function fmt(m){m=Math.min(m,1439.99);var h=Math.floor(m/60),mm=Math.floor(m%60),ap=h>=12?'PM':'AM';h=h%12||12;return h+':'+(mm<10?'0':'')+mm+' '+ap}
+
+  function fmt(m){
+    m=Math.min(m,1439.99);
+    var h=Math.floor(m/60),mm=Math.floor(m%60),ap=h>=12?'PM':'AM';
+    h=h%12||12;
+    return h+':'+(mm<10?'0':'')+mm+' '+ap;
+  }
   function endfmt(a){return a>=1440?'12:00 AM':fmt(a)}
-  function dur(m){m=Math.round(m);var h=Math.floor(m/60),r=m%60;return h?(r?h+'h '+r+'m':h+'h'):r+'m'}
+  function dur(m){
+    m=Math.round(m);
+    var h=Math.floor(m/60),r=m%60;
+    return h?(r?h+'h '+r+'m':h+'h'):r+'m';
+  }
   function cols(){
     var ev=acts.map(function(a,i){return{i:i,s:a.s,e:Math.max(a.e,a.s+24/scale)}}).sort(function(a,b){return a.s-b.s});
     var out={},cluster=[],ends=[],cend=0;
-    function flush(){cluster.forEach(function(x){out[x.i]={col:x.col,n:ends.length}});cluster=[];ends=[]}
+    function flush(){
+      cluster.forEach(function(x){out[x.i]={col:x.col,n:ends.length}});
+      cluster=[];ends=[];
+    }
     ev.forEach(function(x){
       if(cluster.length&&x.s>=cend)flush();
       var c=ends.findIndex(function(e){return e<=x.s});
       if(c<0){c=ends.length;ends.push(x.e)}else ends[c]=x.e;
-      cend=cluster.length?Math.max(cend,x.e):x.e;x.col=c;cluster.push(x)});
-    flush();return out;
+      cend=cluster.length?Math.max(cend,x.e):x.e;
+      x.col=c;cluster.push(x);
+    });
+    flush();
+    return out;
   }
   function render(){
-    dayEl.style.height=(1440*scale)+'px';dayEl.innerHTML='';
-    var sb=document.createElement('div');sb.className='sleepband';sb.style.top='0';sb.style.height=390*scale+'px';dayEl.appendChild(sb);
+    dayEl.style.height=(1440*scale)+'px';
+    dayEl.innerHTML='';
+
+    var sb=document.createElement('div');
+    sb.className='sleepband';
+    sb.style.top='0';
+    sb.style.height=390*scale+'px';
+    dayEl.appendChild(sb);
+
     for(var m=0;m<1440;m+=30){
-      var half=m%60!==0;if(half&&scale<1.5)continue;
-      var h=document.createElement('div');h.className='hr'+(half?' half':'');h.style.top=m*scale+'px';
+      var half=m%60!==0;
+      if(half&&scale<1.5)continue;
+      var h=document.createElement('div');
+      h.className='hr'+(half?' half':'');
+      h.style.top=m*scale+'px';
       var lab=document.createElement('span'),hh=Math.floor(m/60);
       lab.textContent=(hh%12||12)+(half?':30':(hh>=12?' PM':' AM'));
-      h.appendChild(lab);dayEl.appendChild(h);
+      h.appendChild(lab);
+      dayEl.appendChild(h);
     }
+
     var c=cols();
     acts.forEach(function(a,i){
-      var b=document.createElement('button');b.type='button';b.className='blk';
+      var b=document.createElement('button');
+      b.type='button';
+      b.className='blk';
       var w=100/c[i].n;
-      b.style.top=a.s*scale+'px';b.style.height=Math.max((a.e-a.s)*scale,20)+'px';
-      b.style.left='calc('+(c[i].col*w)+'% + 2px)';b.style.width='calc('+w+'% - 4px)';
+      b.style.top=a.s*scale+'px';
+      b.style.height=Math.max((a.e-a.s)*scale,20)+'px';
+      b.style.left='calc('+(c[i].col*w)+'% + 2px)';
+      b.style.width='calc('+w+'% - 4px)';
       b.style.background=a.k;
       b.setAttribute('aria-pressed',sel===i?'true':'false');
       b.setAttribute('aria-label',a.t+', '+a.c+', '+fmt(a.s)+' to '+endfmt(a.e)+', '+dur(a.e-a.s));
       b.innerHTML=a.t+((a.e-a.s)*scale>=36?'<small>'+fmt(a.s)+' · '+a.c+'</small>':'');
-      b.addEventListener('click',function(){sel=i;detEl.innerHTML='<b>'+a.t+'</b> · '+a.c+' · '+fmt(a.s)+' – '+endfmt(a.e)+' · '+dur(a.e-a.s);render()});
+      b.addEventListener('click',function(){
+        sel=i;
+        detEl.innerHTML='<b>'+a.t+'</b> · '+a.c+' · '+fmt(a.s)+' – '+endfmt(a.e)+' · '+dur(a.e-a.s);
+        render();
+      });
       dayEl.appendChild(b);
     });
-    var nl=document.createElement('div');nl.className='nowline';nl.id='nowline';nl.innerHTML='<span id="nowlab"></span>';dayEl.appendChild(nl);
+
+    var nl=document.createElement('div');
+    nl.className='nowline';
+    nl.id='nowline';
+    nl.innerHTML='<span id="nowlab"></span>';
+    dayEl.appendChild(nl);
+
     tick();
   }
   function tick(){
     var d=new Date(),m=d.getHours()*60+d.getMinutes()+d.getSeconds()/60;
-    var nl=document.getElementById('nowline');if(nl){nl.style.top=(m*scale-1)+'px';document.getElementById('nowlab').textContent=fmt(m)}
-    var ev=acts.map(function(a){return[a.s,a.e]}).sort(function(a,b){return a[0]-b[0]}),busy=0,cs=-1,ce=-1;
-    ev.forEach(function(x){if(x[0]>ce){if(ce>cs)busy+=ce-cs;cs=x[0];ce=x[1]}else ce=Math.max(ce,x[1])});busy+=ce-cs;
+    var nl=document.getElementById('nowline');
+    if(nl){
+      nl.style.top=(m*scale-1)+'px';
+      document.getElementById('nowlab').textContent=fmt(m);
+    }
+
+    var ev=acts.map(function(a){return[a.s,a.e]}).sort(function(a,b){return a[0]-b[0]});
+    var busy=0,cs=-1,ce=-1;
+    ev.forEach(function(x){
+      if(x[0]>ce){
+        if(ce>cs)busy+=ce-cs;
+        cs=x[0];ce=x[1];
+      } else {
+        ce=Math.max(ce,x[1]);
+      }
+    });
+    busy+=ce-cs;
+
     document.getElementById('sPassed').textContent=Math.round(m/14.4)+'%';
     document.getElementById('sPlanned').textContent=dur(busy);
     document.getElementById('sFree').textContent=dur(1440-busy);
     document.getElementById('dayDate').textContent=d.toLocaleDateString(undefined,{day:'numeric',month:'short',year:'numeric'});
-    var cur=acts.filter(function(a){return a.s<=m&&a.e>m}),nxt=acts.filter(function(a){return a.s>m}).sort(function(a,b){return a.s-b.s})[0];
+
+    var cur=acts.filter(function(a){return a.s<=m&&a.e>m});
+    var nxt=acts.filter(function(a){return a.s>m}).sort(function(a,b){return a.s-b.s})[0];
     document.getElementById('stTitle').textContent=cur.length?'Now: '+cur.map(function(a){return a.t}).join(' + '):'Free right now';
     document.getElementById('stText').textContent=nxt?'Next: '+nxt.t+' at '+fmt(nxt.s)+', in '+dur(nxt.s-m):'Nothing else planned today.';
   }
-  function center(){var d=new Date(),m=d.getHours()*60+d.getMinutes();sc.scrollTop=Math.max(0,m*scale-sc.clientHeight/3)}
-  document.querySelectorAll('.seg button').forEach(function(b){b.addEventListener('click',function(){
-    var mid=(sc.scrollTop+sc.clientHeight/2)/scale;
-    scale=parseFloat(b.dataset.z);
-    document.querySelectorAll('.seg button').forEach(function(x){x.setAttribute('aria-pressed',x===b?'true':'false')});
-    render();sc.scrollTop=Math.max(0,mid*scale-sc.clientHeight/2)})});
-  document.querySelectorAll('[data-copy]').forEach(function(b){b.addEventListener('click',function(){
-    var t=document.getElementById(b.dataset.copy).textContent;
-    try{navigator.clipboard.writeText(t).then(function(){b.textContent='Copied'},function(){b.textContent='Select text'})}catch(e){b.textContent='Select text'}
-    setTimeout(function(){b.textContent='Copy'},1600)})});
-  render();center();setInterval(tick,15000);
+  function center(){
+    var d=new Date(),m=d.getHours()*60+d.getMinutes();
+    sc.scrollTop=Math.max(0,m*scale-sc.clientHeight/3);
+  }
+
+  document.querySelectorAll('.seg button').forEach(function(b){
+    b.addEventListener('click',function(){
+      var mid=(sc.scrollTop+sc.clientHeight/2)/scale;
+      scale=parseFloat(b.dataset.z);
+      document.querySelectorAll('.seg button').forEach(function(x){
+        x.setAttribute('aria-pressed',x===b?'true':'false');
+      });
+      render();
+      sc.scrollTop=Math.max(0,mid*scale-sc.clientHeight/2);
+    });
+  });
+
+  document.querySelectorAll('[data-copy]').forEach(function(b){
+    b.addEventListener('click',function(){
+      var t=document.getElementById(b.dataset.copy).textContent;
+      try{
+        navigator.clipboard.writeText(t).then(function(){b.textContent='Copied'},function(){b.textContent='Select text'});
+      }catch(e){b.textContent='Select text'}
+      setTimeout(function(){b.textContent='Copy'},1600);
+    });
+  });
+
+  render();
+  center();
+  setInterval(tick,15000);
+
   if('IntersectionObserver' in window){
-    var io=new IntersectionObserver(function(entries){entries.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{threshold:.1});
+    var io=new IntersectionObserver(function(entries){
+      entries.forEach(function(e){
+        if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}
+      });
+    },{threshold:.1});
     document.querySelectorAll('.reveal').forEach(function(el){io.observe(el)});
   } else {
     document.querySelectorAll('.reveal').forEach(function(el){el.classList.add('in')});
