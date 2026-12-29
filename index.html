@@ -309,6 +309,30 @@ footer{padding:34px 0 42px;border-top:1px solid var(--line);background:rgba(246,
 .d3{transition-delay:.18s}
 .d4{transition-delay:.24s}
 .d5{transition-delay:.3s}
+
+/* DAY FILM */
+.df{position:relative}.df-stage{position:relative;height:620px;overflow:hidden;background:#f6d9bd;color:var(--ink)}
+.df-on .df{height:420vh}.df-on .df-stage{position:sticky;top:68px;height:calc(100vh - 68px);height:calc(100svh - 68px)}
+.df-sun{position:absolute;left:0;top:0;width:90px;height:90px;margin:-45px;border-radius:50%;background:#ffd27a;box-shadow:0 0 70px 24px #ffd27a88}
+.df-say{position:absolute;left:6vw;right:6vw;top:12%}.df-on .df-say{visibility:hidden}
+.df-ln{display:block;overflow:hidden;padding-bottom:.08em}.df-ln>span{display:block}
+.df-say b{font:800 clamp(3rem,9vw,8rem)/.95 var(--display);letter-spacing:-.05em}.df-say .df-sub{font-size:clamp(1.05rem,1.8vw,1.5rem);margin-top:14px}
+.df:not(.x) .df-say+.df-say{display:none}.df-on .df .df-say+.df-say{display:block}
+.df-track{position:absolute;left:6vw;right:6vw;bottom:13%;height:64px;border-radius:14px;background:#fffc;overflow:hidden}
+.df-track i{position:absolute;top:8px;bottom:8px;border-radius:8px;transform-origin:left}
+.df-now{position:absolute;top:0;bottom:0;width:3px;background:var(--coral)}
+.df-cap{position:absolute;left:6vw;right:6vw;bottom:6%;display:flex;justify-content:space-between;font:600 .75rem var(--body)}
+.df-rail{position:fixed;z-index:40;right:10px;top:33vh;height:34vh;width:2px;background:var(--amber);pointer-events:none}
+.df-rail i{position:absolute;left:-6px;top:0;width:14px;height:14px;border-radius:50%;background:var(--amber)}
+/* APPS */
+.apps{position:relative;overflow:hidden}.apps .wrap{position:relative;z-index:1}
+.apps svg.thread{position:absolute;inset:0;width:100%;height:100%;fill:none;stroke:var(--amber);stroke-width:5;stroke-linecap:round}
+.apps-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+.app{background:var(--white);border:1px solid var(--line);border-radius:var(--r-lg);padding:28px;box-shadow:var(--shadow);display:flex;flex-direction:column;gap:12px;transition:transform .25s,box-shadow .25s}
+.app:hover{transform:translateY(-6px);box-shadow:var(--shadow-lg)}.app p{margin:0;color:var(--mute);flex:1}.app a{align-self:flex-start}
+@media(max-width:860px){.apps-grid{grid-template-columns:1fr}}
+@media(max-width:520px){.nav-links{display:flex}.nav-links a:not(.apps-link){display:none!important}.nav-inner{gap:8px}}
+.nav-links a.apps-link{display:inline-flex}
 </style>
 </head>
 <body>
@@ -379,6 +403,7 @@ footer{padding:34px 0 42px;border-top:1px solid var(--line);background:rgba(246,
       <a href="#about">About</a>
       <a href="#features">Features</a>
       <a href="#status">Status</a>
+      <a href="#apps" class="apps-link">Apps</a>
       <a href="https://github.com/mydayline" class="gh-link" target="_blank" rel="noopener">
         <svg width="14" height="14" aria-hidden="true"><use href="#i-gh"/></svg>GitHub
       </a>
@@ -519,6 +544,7 @@ footer{padding:34px 0 42px;border-top:1px solid var(--line);background:rgba(246,
   </div>
 </div>
 
+<div class="df" id="day-film"><div class="df-stage"><div class="df-sun" aria-hidden="true"></div><div class="df-say"><b><span class="df-ln"><span>It starts with one day.</span></span></b><p class="df-sub"><span class="df-ln"><span>Scroll to move through it.</span></span></p></div><div class="df-say"><b><span class="df-ln"><span>Morning.</span></span></b><p class="df-sub"><span class="df-ln"><span>See what comes first.</span></span></p></div><div class="df-say"><b><span class="df-ln"><span>Midday.</span></span></b><p class="df-sub"><span class="df-ln"><span>Know how much time is still open.</span></span></p></div><div class="df-say"><b><span class="df-ln"><span>Night.</span></span></b><p class="df-sub"><span class="df-ln"><span>No account. No network. Your day stays on your phone.</span></span></p></div><div class="df-track" aria-hidden="true"></div><div class="df-cap" aria-hidden="true"><span>Sample day</span><span class="df-time">6:00</span></div></div></div>
 <!-- THREE ILLUSTRATED FEATURES -->
 <section id="features" class="section">
   <div class="wrap">
@@ -1079,6 +1105,7 @@ footer{padding:34px 0 42px;border-top:1px solid var(--line);background:rgba(246,
   </div>
 </section>
 
+<section id="apps" class="section apps"><svg class="thread" aria-hidden="true"><path/></svg><div class="wrap"><div class="section-head center"><span class="eyebrow">More from Dayline</span><h2 class="section-h">One thread, more apps.</h2></div><div class="apps-grid"><article class="app"><h3>TuneFetch</h3><p>An Android-first music player for independent music and your own audio.</p><a class="btn-outline" href="https://mydayline.github.io/tunefetch/">Open TuneFetch</a></article><article class="app"><h3>Win11DebloatMinimal</h3><p>A portable Windows 11 debloater and optimiser with reversible tweaks.</p><a class="btn-outline" href="https://mydayline.github.io/Windows-Debloater/">Open the page</a></article><article class="app"><h3>ghostdesk</h3><p>Your desktop. Anywhere. Your control.</p><a class="btn-outline" href="https://github.com/mydayline/ghostdesk">View on GitHub</a></article></div></div></section>
 <!-- GITHUB BANNER -->
 <section class="section gh-section">
   <div class="wrap">
@@ -1109,6 +1136,10 @@ footer{padding:34px 0 42px;border-top:1px solid var(--line);background:rgba(246,
       DAYLINE
     </div>
     <div class="footer-links">
+      <a href="#apps">Apps</a>
+      <a href="https://mydayline.github.io/tunefetch/">TuneFetch</a>
+      <a href="https://mydayline.github.io/Windows-Debloater/">Win11DebloatMinimal</a>
+      <a href="https://github.com/mydayline">Dayline on GitHub</a>
       <a href="#about">About</a>
       <a href="#features">Features</a>
       <a href="#status">Status</a>
@@ -1288,6 +1319,38 @@ footer{padding:34px 0 42px;border-top:1px solid var(--line);background:rgba(246,
   } else {
     document.querySelectorAll('.reveal').forEach(function(el){el.classList.add('in')});
   }
+})();
+</script>
+<div class="df-rail" aria-hidden="true"><i></i></div>
+<script>
+(function(){
+var $=function(q){return document.querySelector(q)},df=$('.df'),stage=$('.df-stage'),sun=$('.df-sun'),track=$('.df-track'),says=document.querySelectorAll('.df-say'),apps=$('#apps'),path=$('.thread path'),rail=$('.df-rail i');
+var still=matchMedia('(prefers-reduced-motion:reduce)').matches;
+function cl(v){return Math.max(0,Math.min(1,v))}
+var blocks=[[6.5,7.5,'#FFCC80'],[7.5,8.25,'#A5D6A7'],[9,12,'#90CAF9'],[12.5,13.25,'#FFAB91'],[14,15,'#CE93D8'],[19,20.5,'#F48FB1'],[21,21.5,'#E6D28A'],[23,24,'#9FA8DA']];
+var els=blocks.map(function(b){var e=document.createElement('i');e.style.cssText='left:'+(b[0]-6)/18*100+'%;width:'+(b[1]-b[0])/18*100+'%;background:'+b[2];track.appendChild(e);return e});
+var now=document.createElement('span');now.className='df-now';track.appendChild(now);
+var sky=[[246,217,189],[223,234,240],[223,234,240],[240,190,150],[28,43,64]];
+if(!still)document.documentElement.classList.add('df-on');
+var len=0;
+function layout(){var w=apps.clientWidth,h=apps.clientHeight;path.setAttribute('d','M'+(w-20)+' 0 C'+(w-20)+' '+h*.5+' '+w*.6+' '+h*.2+' '+w*.5+' '+h*.55+' S20 '+h*.7+' 20 '+h);len=path.getTotalLength();path.style.strokeDasharray=len;draw()}
+function draw(){
+var max=document.documentElement.scrollHeight-innerHeight;
+rail.style.transform='translateY('+cl(scrollY/max)*(innerHeight*.34-14)+'px)';
+path.style.strokeDashoffset=still?0:len*(1-cl((innerHeight*.75-apps.getBoundingClientRect().top)/apps.clientHeight));
+var p=still?.3:cl((68-df.getBoundingClientRect().top)/(df.offsetHeight-stage.offsetHeight));
+var x=p*4,i=Math.min(3,x|0),f=x-i;
+stage.style.background='rgb('+sky[i].map(function(c,k){return Math.round(c+(sky[i+1][k]-c)*f)})+')';
+stage.style.color=p>.82?'#fff':'';
+sun.style.transform='translate('+(8+84*p)*stage.clientWidth/100+'px,'+(.72-.6*Math.sin(Math.PI*p))*stage.clientHeight+'px)';
+sun.style.background=p>.82?'#e8ecf1':'#ffd27a';
+var hr=6+18*p;now.style.left='calc('+p*100+'% - 2px)';$('.df-time').textContent=Math.floor(hr)%24+':'+('0'+Math.floor(hr%1*60)).slice(-2);
+els.forEach(function(e,k){e.style.transform=still?'':'scaleX('+cl(hr-blocks[k][0]+1)+')'});
+if(still)return;
+says.forEach(function(s,k){var a=k/4,u=p-a,on=u>=-.001&&(u<.25||k==3);s.style.visibility=on?'visible':'hidden';if(!on)return;
+s.querySelectorAll('.df-ln>span').forEach(function(l,n){var i=k?cl((u-n*.015)/.06):1,o=k<3?cl((u-.19)/.06):0;l.style.transform='translateY('+((1-(1-Math.pow(1-i,3)))-o*o)*112+'%)'})})}
+var q=false;addEventListener('scroll',function(){if(!q){q=true;requestAnimationFrame(function(){q=false;draw()})}},{passive:true});
+addEventListener('resize',layout);addEventListener('load',layout);layout();
 })();
 </script>
 </body>
