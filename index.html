@@ -327,9 +327,9 @@ footer{padding:34px 0 42px;border-top:1px solid var(--line);background:rgba(246,
 /* APPS */
 .apps{position:relative;overflow:hidden}.apps .wrap{position:relative;z-index:1}
 .apps svg.thread{position:absolute;inset:0;width:100%;height:100%;fill:none;stroke:var(--amber);stroke-width:5;stroke-linecap:round}
-.apps-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+.apps-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:24px}
 .app{background:var(--white);border:1px solid var(--line);border-radius:var(--r-lg);padding:28px;box-shadow:var(--shadow);display:flex;flex-direction:column;gap:12px;transition:transform .25s,box-shadow .25s}
-.app:hover{transform:translateY(-6px);box-shadow:var(--shadow-lg)}.app p{margin:0;color:var(--mute);flex:1}.app a{align-self:flex-start}
+.app:hover{transform:translateY(-6px);box-shadow:var(--shadow-lg)}.app p{margin:0;color:var(--mute);flex:1}.app-links{display:flex;flex-wrap:wrap;gap:10px}
 @media(max-width:860px){.apps-grid{grid-template-columns:1fr}}
 @media(max-width:520px){.nav-links{display:flex}.nav-links a:not(.apps-link){display:none!important}.nav-inner{gap:8px}}
 .nav-links a.apps-link{display:inline-flex}
@@ -1105,7 +1105,7 @@ footer{padding:34px 0 42px;border-top:1px solid var(--line);background:rgba(246,
   </div>
 </section>
 
-<section id="apps" class="section apps"><svg class="thread" aria-hidden="true"><path/></svg><div class="wrap"><div class="section-head center"><span class="eyebrow">More from Dayline</span><h2 class="section-h">One thread, more apps.</h2></div><div class="apps-grid"><article class="app"><h3>TuneFetch</h3><p>An Android-first music player for independent music and your own audio.</p><a class="btn-outline" href="https://mydayline.github.io/tunefetch/">Open TuneFetch</a></article><article class="app"><h3>Win11DebloatMinimal</h3><p>A portable Windows 11 debloater and optimiser with reversible tweaks.</p><a class="btn-outline" href="https://mydayline.github.io/Windows-Debloater/">Open the page</a></article><article class="app"><h3>ghostdesk</h3><p>Your desktop. Anywhere. Your control.</p><a class="btn-outline" href="https://github.com/mydayline/ghostdesk">View on GitHub</a></article></div></div></section>
+<section id="apps" class="section apps"><svg class="thread" aria-hidden="true"><path/></svg><div class="wrap"><div class="section-head center"><span class="eyebrow">More from Dayline</span><h2 class="section-h">One thread, more apps.</h2></div><div class="apps-grid"><article class="app"><h3>CareerLine</h3><p>A local-first Windows desktop app for organising your job search. You always submit applications yourself.</p><div class="app-links"><a class="btn-outline" href="https://github.com/DwaipayanDutta/CareerLine/releases/tag/v0.2.0" target="_blank" rel="noopener">Download v0.2.0</a><a class="btn-outline" href="https://github.com/DwaipayanDutta/CareerLine" target="_blank" rel="noopener">GitHub</a><a class="btn-outline" href="https://github.com/DwaipayanDutta/CareerLine/releases" target="_blank" rel="noopener">Release history</a></div></article><article class="app"><h3>TuneFetch</h3><p>An Android-first music player for independent discovery and your own audio.</p><div class="app-links"><a class="btn-outline" href="https://mydayline.github.io/tunefetch/" target="_blank" rel="noopener">Visit page</a><a class="btn-outline" href="https://github.com/mydayline/tunefetch/releases/download/v0.3.0/Tunefetch.apk" target="_blank" rel="noopener">Get the APK</a><a class="btn-outline" href="https://github.com/mydayline/tunefetch" target="_blank" rel="noopener">GitHub</a></div></article><article class="app"><h3>Win11DebloatMinimal</h3><p>A portable Windows 11 debloater and optimiser with reversible tweaks.</p><div class="app-links"><a class="btn-outline" href="https://mydayline.github.io/Windows-Debloater/" target="_blank" rel="noopener">Visit page</a><a class="btn-outline" href="https://github.com/mydayline/Windows-Debloater/raw/main/Win11DebloatMinimal.exe" target="_blank" rel="noopener">Get the EXE</a><a class="btn-outline" href="https://github.com/mydayline/Windows-Debloater" target="_blank" rel="noopener">GitHub</a></div></article><article class="app"><h3>ghostdesk</h3><p>Your desktop. Anywhere. Your control.</p><div class="app-links"><a class="btn-outline" href="https://github.com/mydayline/ghostdesk" target="_blank" rel="noopener">GitHub</a></div></article></div></div></section>
 <!-- GITHUB BANNER -->
 <section class="section gh-section">
   <div class="wrap">
@@ -1137,6 +1137,7 @@ footer{padding:34px 0 42px;border-top:1px solid var(--line);background:rgba(246,
     </div>
     <div class="footer-links">
       <a href="#apps">Apps</a>
+      <a href="https://github.com/DwaipayanDutta/CareerLine" target="_blank" rel="noopener">CareerLine</a>
       <a href="https://mydayline.github.io/tunefetch/">TuneFetch</a>
       <a href="https://mydayline.github.io/Windows-Debloater/">Win11DebloatMinimal</a>
       <a href="https://github.com/mydayline">Dayline on GitHub</a>
@@ -1145,6 +1146,8 @@ footer{padding:34px 0 42px;border-top:1px solid var(--line);background:rgba(246,
       <a href="#status">Status</a>
       <a href="https://github.com/mydayline/DAYLINE" target="_blank" rel="noopener">github.com/mydayline/DAYLINE</a>
       <a href="https://www.instagram.com/my_dayline/" target="_blank" rel="noopener">Instagram @my_dayline</a>
+      <a href="https://dwaipayandutta.github.io/" target="_blank" rel="noopener">Developer</a>
+      <a href="mailto:mydayline@outlook.com">mydayline@outlook.com</a>
     </div>
     <div class="footer-meta">v1.0.1 · Android 8.0+ · Offline-first</div>
   </div>
